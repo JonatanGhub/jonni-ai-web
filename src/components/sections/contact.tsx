@@ -8,8 +8,6 @@
  * y abre wa.me (decisión de Jonatan — cero config, funciona ya). El email sigue
  * detrás del EmailReveal (0 mailto en todo el sitio).
  *
- * La foto es la actual del founder como placeholder; se sustituye por el
- * retrato de contacto generado en F2 cuando lleguen las fotos nuevas.
  */
 
 import Image from 'next/image';
@@ -18,7 +16,7 @@ import { useTranslations } from 'next-intl';
 import { EmailReveal } from '@/components/ui/email-reveal';
 
 const WA_NUMBER = '34620033053';
-const NEEDS = ['web', 'voice', 'automation', 'unsure'] as const;
+const NEEDS = ['web', 'voice', 'automation', 'job', 'unsure'] as const;
 const WHENS = ['asap', 'month', 'exploring'] as const;
 const GUARANTEES = ['g1', 'g2', 'g3'] as const;
 
@@ -66,11 +64,12 @@ export function Contact() {
         <div data-reveal className="flex flex-col gap-8">
           <div className="blueprint-card overflow-hidden p-2">
             <Image
-              src="/brand/founder.jpg"
+              src="/brand/jonatan-contact.webp"
               alt="Jonatan García Ripollés"
-              width={480}
-              height={480}
-              className="w-full grayscale-[0.15] contrast-[1.05]"
+              width={525}
+              height={700}
+              sizes="(max-width: 1024px) 100vw, 380px"
+              className="w-full contrast-[1.03]"
             />
             <div className="flex items-center justify-between px-2 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink-faint)]">
               <span>{t('photoCaption')}</span>

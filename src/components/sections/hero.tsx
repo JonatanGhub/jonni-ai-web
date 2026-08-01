@@ -68,18 +68,19 @@ export async function Hero() {
         <div data-reveal className="relative mx-auto w-full max-w-[320px] lg:mx-0 lg:ml-auto">
           <div className="blueprint-card overflow-hidden p-2">
             <Image
-              src="/brand/founder.jpg"
+              src="/brand/jonatan-hero.webp"
               alt="Jonatan García Ripollés"
-              width={320}
-              height={320}
+              width={600}
+              height={800}
               priority
-              className="w-full grayscale-[0.15] contrast-[1.05]"
+              sizes="(max-width: 1024px) 320px, 400px"
+              className="w-full contrast-[1.03]"
             />
           </div>
           {/* Anotación técnica bajo la foto */}
           <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink-faint)]">
             <span>Fig. 01</span>
-            <span>Founder · NeoNexAI</span>
+            <span>Castellón · ES</span>
           </div>
         </div>
       </div>

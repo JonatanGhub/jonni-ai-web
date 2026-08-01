@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Jonatan García Ripollés — Agentic Developer & AI Expert",
-    "description": "Ingeniero en Tecnologías Industriales, Agentic Developer y founder de NeoNexAI Agency. Diseño y opero sistemas de IA que trabajan de verdad: agentes de voz, automatizaciones y software a medida en producción."
+    "description": "Ingeniero en Tecnologías Industriales y Agentic Developer. Diseño y opero sistemas de IA que trabajan de verdad: agentes de voz, automatizaciones y software a medida en producción."
   },
   "nav": {
     "now": "Ahora",
@@ -21,8 +21,8 @@
   "hero": {
     "eyebrow": "Perfil",
     "name": "Jonatan García Ripollés",
-    "roles": "Ingeniero en Tecnologías Industriales · Agentic Developer · AI Expert · CEO & Founder de NeoNexAI AGENCY",
-    "intro": "Diseño y opero sistemas de IA que trabajan de verdad: webs profesionales a medida, agentes de voz, asistentes al teléfono y automatizaciones para empresas, pymes y pequeños negocios que quieran automatizar sus procesos diarios.",
+    "roles": "Ingeniero en Tecnologías Industriales · Agentic Developer · AI Expert",
+    "intro": "Diseño y opero sistemas de IA que trabajan de verdad: webs a medida, agentes de voz que atienden el teléfono y automatizaciones que se comen lo tedioso. Ingeniería primero, IA después.",
     "ctaProjects": "Ver proyectos",
     "ctaContact": "Hablar conmigo",
     "ctaDownload": "Descargar CV ↓"
@@ -30,7 +30,7 @@
   "promise": {
     "label": "La promesa",
     "headline": "En producción, o no cuenta.",
-    "sub": "Todo lo que ves en esta web atiende a clientes reales cada día. Sin maquetas, sin demos de fin de semana, sin capturas de algo que nunca se desplegó.",
+    "sub": "Todo lo que ves en esta web está desplegado y en uso real. Sin maquetas, sin demos de fin de semana, sin capturas de algo que nunca se desplegó.",
     "p1": {
       "title": "Enlace verificable",
       "body": "Cada proyecto tiene una URL que puedes abrir o un repositorio que puedes leer. La prueba no es lo que cuento: es que funciona."
@@ -49,8 +49,8 @@
     }
   },
   "manifesto": {
-    "line": "No vendo magia de IA — vendo sistemas que se pueden auditar, verificar y repetir. Si no sobrevive a un cliente real, no sale de mi ordenador.",
-    "attribution": "Jonatan García Ripollés · NeoNexAI"
+    "line": "No vendo magia de IA — construyo sistemas que se pueden auditar, verificar y repetir. Si no sobrevive a un uso real, no sale de mi ordenador.",
+    "attribution": "Jonatan García Ripollés"
   },
   "capabilities": {
     "label": "Qué hago",
@@ -73,13 +73,13 @@
       "badge": "A medida",
       "title": "Webs diseñadas desde cero",
       "desc": "Sin plantillas. Cada web se diseña para el negocio que la va a usar y se despliega en infraestructura que controlo yo.",
-      "proof": "Restaurantes con reservas, carta QR y confirmación por WhatsApp, en producción con clientes reales."
+      "proof": "Restaurantes con reservas, carta QR y confirmación por WhatsApp, desplegados y en uso diario."
     },
     "voice": {
       "name": "Voz",
       "badge": "24/7",
       "title": "Agentes que cogen el teléfono",
-      "desc": "El teléfono era el cuello de botella de mis clientes de restauración. Ahora lo atiende un agente que no hace turnos.",
+      "desc": "El teléfono era el cuello de botella en hostelería. Ahora lo atiende un agente que no hace turnos.",
       "proof": "Coge reservas y las cuadra con el aforo en tiempo real, sin interrumpir al equipo de sala."
     },
     "automation": {
@@ -93,7 +93,7 @@
       "name": "Conectores",
       "badge": "MCP",
       "title": "Conectores a medida",
-      "desc": "Cuando la herramienta que necesita un cliente no existe, la construyo y la publico en abierto.",
+      "desc": "Cuando la herramienta que hace falta no existe, la construyo y la publico en abierto.",
       "proof": "Conectores de presupuestos, CAD y control horario publicados en PyPI y npm, con CI y en uso diario."
     },
     "infra": {
@@ -106,52 +106,53 @@
   },
   "now": {
     "label": "Ahora",
-    "title": "Fundé NeoNexAI Agency.",
-    "body": "En 2026 monté mi propia agencia de IA para empresas y pymes. Todo lo que ves aquí abajo está en producción, con clientes reales — no son proyectos de fin de semana.",
-    "metricProjects": "servicios en producción",
-    "metricClients": "sectores atendidos",
-    "metricUptime": "operación de los agentes",
+    "title": "NeoNexAI: proyecto propio, en construcción.",
+    "body": "Es mi banco de pruebas en real: arquitecturas multi-agente, infraestructura propia y software que tiene que aguantar un uso diario. No es una demo — está desplegado y funcionando, y sigue creciendo.",
     "focusLabel": "Foco actual",
-    "focus": "Cerrando el módulo de caja (TPV) para restaurantes y afinando cómo mis agentes de código verifican su propio trabajo antes de entregármelo."
+    "focus": "Cerrando el módulo de caja (TPV) del portal y afinando cómo mis agentes de código verifican su propio trabajo antes de entregármelo.",
+    "stateLabel": "Estado",
+    "s1": "Desplegado y en uso real",
+    "s2": "Infraestructura propia: VPS, contenedores y base de datos",
+    "s3": "Agentes operando sin supervisión continua"
   },
   "projects": {
     "label": "Proyectos en producción",
     "title": "Lo que he construido",
-    "lead": "Cada proyecto está vivo y tiene enlace verificable. La prueba es que funciona con clientes, no la promesa.",
+    "lead": "Cada proyecto está vivo y es verificable. La prueba es que funciona, no la promesa — los datos de clientes quedan fuera a propósito.",
     "reposLabel": "Repos públicos (datos reales de GitHub)",
     "live": "En producción",
     "p1": {
       "name": "neonexai.com",
       "tag": "Web + producto",
-      "desc": "La mayoría de landings de agencias de IA se parecen entre sí. La mía tenía que demostrar lo que vendo, no solo describirlo — así que la diseñé, construí y opero yo mismo, de principio a fin.",
+      "desc": "La mayoría de landings de agencias de IA se parecen entre sí. Esta tenía que demostrar lo que hago, no solo describirlo — así que la diseñé, construí y opero yo, de principio a fin.",
       "b1": "Next.js · React · animación GSAP ligada al scroll",
       "b2": "Trilingüe, SEO técnico y analítica de conversión propia"
     },
     "p2": {
       "name": "Portal de clientes",
       "tag": "App web multi-tenant",
-      "desc": "Mis clientes contrataban varios servicios distintos y no tenían dónde verlos juntos. Construí una app multi-tenant donde cada uno gestiona lo suyo desde un solo sitio.",
-      "b1": "Reservas, comandas y cocina en tiempo real por local",
+      "desc": "Un negocio que contrata varios servicios distintos no tenía dónde verlos juntos. Construí una app multi-tenant donde cada cuenta gestiona lo suyo desde un solo sitio.",
+      "b1": "Reservas, comandas y cocina en tiempo real, por local",
       "b2": "Academia de IA, entregables y facturación integradas"
     },
     "p3": {
-      "name": "Open-source projects",
-      "tag": "GitHub",
-      "desc": "Cuando el problema de un cliente no tenía una herramienta que lo resolviera bien, la construí yo y la publiqué en abierto — ahora la usan a diario.",
-      "b1": "Conectores de Claude a medida para un estudio de arquitectura: presupuestos, CAD y control horario (PyPI + npm, con CI)",
-      "b2": "Bot que mantiene el equipo activo 24/7 para minar puntos en la app de Grass sin depender de tenerlo delante"
+      "name": "Conectores MCP en abierto",
+      "tag": "Open source",
+      "desc": "Cuando la herramienta que hacía falta no existía, la construí y la publiqué. Tres conectores de Claude para presupuestos, CAD y control horario, con licencia, CI y releases — en uso diario.",
+      "b1": "presto-mcp-server · beebole-mcp · sketchup-mcp, publicados en PyPI y npm",
+      "b2": "grass-bot: mantiene el equipo activo 24/7 sin depender de tenerlo delante"
     },
     "p4": {
       "name": "Webs premium personalizadas",
       "tag": "Diseño a medida",
-      "desc": "Las plantillas genéricas no aguantan un negocio real. Diseño cada web desde cero, por cliente — restaurantes con reservas y carta QR, y cualquier otro sector de servicios.",
+      "desc": "Las plantillas genéricas no aguantan un negocio real. Diseño cada web desde cero — restaurantes con reservas y carta QR, y otros sectores de servicios.",
       "b1": "Restaurantes: reservas automáticas, carta digital con QR y confirmación por WhatsApp",
-      "b2": "Diseño propio por cliente — sin plantillas ni dependencias de terceros"
+      "b2": "Diseño propio en cada caso — sin plantillas ni dependencias de terceros"
     },
     "p5": {
       "name": "Agente de voz al teléfono",
       "tag": "IA conversacional",
-      "desc": "El teléfono seguía siendo el cuello de botella de mis clientes de restauración. Monté un agente de voz que lo atiende solo, sin turnos ni interrupciones para el equipo.",
+      "desc": "El teléfono seguía siendo el cuello de botella en hostelería. Monté un agente de voz que lo atiende solo, sin turnos ni interrupciones para el equipo.",
       "b1": "Coge reservas automáticas y las cuadra con el aforo en tiempo real",
       "b2": "Atiende a clientes y filtra llamadas de posibles leads, 24/7"
     },
@@ -162,15 +163,15 @@
     "title": "De la ingeniería a los agentes",
     "now": {
       "period": "2026 — hoy",
-      "role": "Founder & CEO",
-      "org": "NeoNexAI Agency",
-      "desc": "De cero a sistemas en producción con clientes en cartera, en paralelo a mi trabajo en IGEX. Diseño la arquitectura, escribo el código y opero la infraestructura."
+      "role": "Agentic Developer · proyecto propio",
+      "org": "NeoNexAI (en construcción)",
+      "desc": "Proyecto personal en paralelo a mi trabajo en IGEX: de cero a sistemas desplegados y en uso. Diseño la arquitectura, escribo el código y opero la infraestructura."
     },
     "igex": {
       "period": "Abr 2024 — hoy",
       "role": "Ingeniero técnico y manager de proyectos",
       "org": "IGEX ESTUDIOS",
-      "desc": "Eficiencia energética: auditorías, certificaciones y sistemas térmicos complejos. He planificado y coordinado más de 10 proyectos simultáneos, con presupuestos de hasta más de 500.000 € en un solo proyecto. Aquí empezó todo: frustrado por las horas que se iban en tareas repetitivas, automaticé la gestión documental con Python y n8n y una tarea de 2 horas pasó a 5 minutos. Esa primera victoria me enganchó — desde entonces no he parado de crear agentes de IA y rediseñar procesos para que la máquina cargue con lo tedioso y las personas con el criterio."
+      "desc": "Eficiencia energética: auditorías, certificaciones y sistemas térmicos complejos. Planifico y coordino varios proyectos en paralelo. Aquí empezó todo: frustrado por las horas que se iban en tareas repetitivas, automaticé la gestión documental con Python y n8n y una tarea de 2 horas pasó a 5 minutos. Esa primera victoria me enganchó — desde entonces no he parado de crear agentes de IA y rediseñar procesos para que la máquina cargue con lo tedioso y las personas con el criterio."
     },
     "master": {
       "period": "2022 — 2024",
@@ -187,8 +188,8 @@
     "resto": {
       "period": "2018 — 2022",
       "role": "Camarero y ayudante de cocina",
-      "org": "Restaurante La Terraseta del Temple",
-      "desc": "Cuatro años de servicio bajo presión real, distinguido con el Solete de la Guía Repsol. La vida da vueltas completas: hoy su restaurante hermano, El Nou Temple, es cliente de mi agencia."
+      "org": "Restaurante · Castellón",
+      "desc": "Cuatro años de servicio bajo presión real: sala, cocina y trato directo con el cliente. Es la razón de que hoy entienda por dentro los negocios para los que construyo."
     }
   },
   "stack": {
@@ -204,7 +205,7 @@
     },
     "eng": {
       "title": "Ingeniería y energía",
-      "items": "Sistemas térmicos y HVAC · Energías renovables (solar, aerotermia, biomasa) · Auditorías energéticas · ISO 50.001 · CYPE · TESTO · AISLAM · Gestión de proyectos (Lean, Six Sigma)"
+      "items": "Sistemas térmicos y HVAC · Energías renovables (solar, aerotermia, biomasa) · Auditorías energéticas · ISO 50.001 · TESTO · AISLAM"
     },
     "langLabel": "Idiomas",
     "langs": "Castellano (nativo) · Valenciano (nativo) · Inglés (B2)"
@@ -286,13 +287,6 @@
     "github": "Abrir GitHub",
     "linkedin": "Abrir LinkedIn"
   },
-  "cta": {
-    "label": "Siguiente paso",
-    "title": "¿Tienes un negocio y quieres que la IA trabaje para ti?",
-    "body": "Eso es exactamente lo que hacemos en NeoNexAI. Cuéntame qué necesitas y te digo con honestidad si encaja — y cómo.",
-    "button": "Ir a NeoNexAI Agency",
-    "secondary": "Escríbeme"
-  },
   "footer": {
     "tagline": "Ingeniería + IA, con criterio.",
     "rights": "Jonatan García Ripollés",
@@ -325,7 +319,7 @@
     "label": "Siguiente paso",
     "title": "¿Hablamos de tu proyecto?",
     "lead": "Cuéntame qué necesitas y te digo con honestidad si encaja — y cómo. Sin compromiso y sin humo.",
-    "photoCaption": "Jonatan · NeoNexAI",
+    "photoCaption": "Jonatan García Ripollés",
     "reply": "Respondo en <24 h",
     "g1": "Te respondo yo, no un bot ni un comercial.",
     "g2": "Primera valoración honesta y sin compromiso.",
@@ -346,7 +340,8 @@
       "web": "Una web a medida",
       "voice": "Agente de voz al teléfono",
       "automation": "Automatizar un proceso",
-      "unsure": "Aún no lo sé"
+      "unsure": "Aún no lo sé",
+      "job": "Una oferta de trabajo"
     },
     "when": {
       "asap": "Cuanto antes",

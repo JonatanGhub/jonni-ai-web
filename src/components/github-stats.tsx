@@ -1,6 +1,13 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
-const REPOS = ['jonni-ai-web', 'grass_bot_auto_24-7', 'AI-AGENCY-PROMPT-OS'] as const;
+// Solo lo que aporta como prueba técnica: los tres conectores MCP publicados
+// (PyPI/npm, con CI y releases) y el bot personal. Cada uno con su owner real.
+const REPOS = [
+  'NeoNexAI/presto-mcp-server',
+  'NeoNexAI/beebole-mcp',
+  'NeoNexAI/sketchup-mcp',
+  'JonatanGhub/grass_bot_auto_24-7',
+] as const;
 
 interface RepoData {
   name: string;
@@ -12,9 +19,9 @@ interface RepoData {
 
 async function fetchRepos(): Promise<RepoData[]> {
   const results = await Promise.all(
-    REPOS.map(async (name): Promise<RepoData | null> => {
+    REPOS.map(async (slug): Promise<RepoData | null> => {
       try {
-        const res = await fetch(`https://api.github.com/repos/JonatanGhub/${name}`, {
+        const res = await fetch(`https://api.github.com/repos/${slug}`, {
           headers: { Accept: 'application/vnd.github+json' },
           next: { revalidate: 86400 },
         });
@@ -49,7 +56,7 @@ export async function GithubStats() {
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-faint)]">
         {t('reposLabel')}
       </p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {repos.map((r) => (
           <a
             key={r.name}

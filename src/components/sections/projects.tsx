@@ -5,7 +5,7 @@ import { Showreel } from '@/components/showreel';
 const PROJECTS = [
   { key: 'p1', num: '01', href: 'https://neonexai.com', span: 'md:col-span-3' },
   { key: 'p2', num: '02', href: 'https://app.neonexai.com', span: 'md:col-span-2' },
-  { key: 'p3', num: '03', href: 'https://github.com/JonatanGhub', span: 'md:col-span-1' },
+  { key: 'p3', num: '03', href: 'https://github.com/NeoNexAI', span: 'md:col-span-1' },
   { key: 'p4', num: '04', href: null, span: 'md:col-span-1' },
   { key: 'p5', num: '05', href: null, span: 'md:col-span-2' },
 ] as const;
