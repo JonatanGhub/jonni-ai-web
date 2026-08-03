@@ -8,6 +8,7 @@ const LINKS = [
 
 export async function SiteFooter() {
   const t = await getTranslations('footer');
+  const u = await getTranslations('ui');
 
   return (
     <footer className="relative border-t border-[var(--color-line-strong)]">
@@ -19,7 +20,7 @@ export async function SiteFooter() {
           <p className="mt-1 font-mono text-[13px] text-[var(--color-ink-faint)]">{t('tagline')}</p>
         </div>
 
-        <nav className="flex items-center gap-5 font-mono text-[14px]" aria-label="Redes">
+        <nav className="flex items-center gap-5 font-mono text-[14px]" aria-label={u('navSocial')}>
           {LINKS.map((s) => (
             <a
               key={s.label}
@@ -38,7 +39,7 @@ export async function SiteFooter() {
             {t('usesLink')}
           </a>
           {/* Email = popup con el correo, sin redirigir a ninguna parte */}
-          <EmailReveal label="Email" variant="link" />
+          <EmailReveal label={u('linkLabel')} variant="link" />
         </nav>
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-8">

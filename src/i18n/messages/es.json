@@ -350,5 +350,15 @@
     },
     "send": "Enviar por WhatsApp",
     "sendNote": "El botón abre WhatsApp con tu mensaje ya escrito. Lo revisas y le das a enviar."
+  },
+  "ui": {
+    "emailLabel": "email",
+    "copy": "copiar",
+    "copied": "✓ copiado",
+    "linkLabel": "Email",
+    "navSections": "Secciones",
+    "navSocial": "Redes",
+    "figure": "Fig. 01",
+    "location": "Castellón · ES"
   }
 }

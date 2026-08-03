@@ -10,17 +10,17 @@ import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
 const LINES_ES = [
-  { prompt: 'whoami', output: 'jonatan@neonexai — Agentic Developer, CEO & Founder' },
+  { prompt: 'whoami', output: 'jonatan — Ingeniero industrial, Agentic Developer, AI Expert' },
   { prompt: 'cat manifiesto.txt', output: 'No vendo magia de IA — vendo sistemas que se pueden auditar, verificar y repetir.' },
   { prompt: 'ls proyectos/', output: 'neonexai.com  portal  open-source  webs-premium  voz-24-7' },
-  { prompt: './contratar.sh', output: '→ neonexai.com' },
+  { prompt: './contactar.sh', output: '→ jonni-ai.com/#contact' },
 ];
 
 const LINES_EN = [
-  { prompt: 'whoami', output: 'jonatan@neonexai — Agentic Developer, CEO & Founder' },
+  { prompt: 'whoami', output: 'jonatan — Industrial engineer, Agentic Developer, AI Expert' },
   { prompt: 'cat manifesto.txt', output: "I don't sell AI magic — I sell systems you can audit, verify and repeat." },
   { prompt: 'ls projects/', output: 'neonexai.com  portal  open-source  premium-sites  voice-24-7' },
-  { prompt: './hire.sh', output: '→ neonexai.com' },
+  { prompt: './hire.sh', output: '→ jonni-ai.com/#contact' },
 ];
 
 export function TerminalEasterEgg() {

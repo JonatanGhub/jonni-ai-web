@@ -6,7 +6,6 @@ import { LenisProvider } from '@/components/providers/lenis-provider';
 import { RevealScope } from '@/lib/animation/reveal-scope';
 import { TerminalEasterEgg } from '@/components/terminal-easter-egg';
 import { CvChatWidget } from '@/components/cv-chat-widget';
-import { IntroOverlay } from '@/components/intro-overlay';
 import { WhatsappFab } from '@/components/whatsapp-fab';
 import './globals.css';
 
@@ -50,13 +49,41 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
+  const t = await getTranslations('meta');
+
+  // Person + ProfilePage: sin esto, para un buscador esta página es texto suelto
+  // y no una ficha de persona con sus perfiles asociados.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Jonatan García Ripollés',
+      url: 'https://jonni-ai.com',
+      image: 'https://jonni-ai.com/brand/jonatan-hero.webp',
+      jobTitle: 'Agentic Developer · AI Expert',
+      description: t('description'),
+      address: { '@type': 'PostalAddress', addressLocality: 'Castellón', addressCountry: 'ES' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitat Jaume I' },
+      sameAs: [
+        'https://github.com/JonatanGhub',
+        'https://www.linkedin.com/in/jonatan-garcia-ripolles/',
+      ],
+    },
+  };
+
   return (
     <html lang={locale} className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          // Datos propios, sin entrada de usuario; el escape de `<` cierra el
+          // único vector posible (un `</script>` dentro de una cadena).
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
         <NextIntlClientProvider>
           <LenisProvider>{children}</LenisProvider>
           <RevealScope />
-          <IntroOverlay />
           <WhatsappFab />
           <TerminalEasterEgg />
           <CvChatWidget />

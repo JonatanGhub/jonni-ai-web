@@ -8,6 +8,7 @@
  * Dos variantes: 'button' (pastilla, para el CTA) y 'link' (texto, para el footer).
  */
 
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const EMAIL = 'j.garcia.r93@outlook.com';
@@ -19,6 +20,7 @@ export function EmailReveal({
   label: string;
   variant?: 'button' | 'link';
 }) {
+  const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -80,7 +82,7 @@ export function EmailReveal({
           className="blueprint-card absolute bottom-full left-1/2 z-50 mb-3 w-max -translate-x-1/2 px-4 py-3"
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-ink-faint)]">
-            email
+            {t('emailLabel')}
           </p>
           <p className="mt-1 select-all font-mono text-[15px] text-[var(--color-ink)]">{EMAIL}</p>
           <button
@@ -88,7 +90,7 @@ export function EmailReveal({
             onClick={copy}
             className="mt-2 font-mono text-[12px] uppercase tracking-wider text-[var(--color-copper)] transition-opacity hover:opacity-80"
           >
-            {copied ? '✓ copiado' : 'copiar'}
+            {copied ? t('copied') : t('copy')}
           </button>
         </div>
       )}

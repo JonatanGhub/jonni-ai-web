@@ -1,3 +1,4 @@
+import { IntroOverlay } from '@/components/intro-overlay';
 import { SiteNav } from '@/components/site-nav';
 import { TerminalIntro } from '@/components/terminal-intro';
 import { Hero } from '@/components/sections/hero';
@@ -15,6 +16,7 @@ import { SiteFooter } from '@/components/site-footer';
 export default function Page() {
   return (
     <>
+      <IntroOverlay />
       <SiteNav />
       <main className="relative z-10">
         <TerminalIntro />

@@ -5,6 +5,7 @@ import { CommandPalette } from '@/components/command-palette';
 
 export async function SiteNav() {
   const t = await getTranslations('nav');
+  const u = await getTranslations('ui');
   const items = [
     { href: '#now', key: 'now' },
     { href: '#projects', key: 'projects' },
@@ -25,7 +26,7 @@ export async function SiteNav() {
         </a>
 
         <nav
-          aria-label="Secciones"
+          aria-label={u('navSections')}
           className="hidden items-center gap-7 font-mono text-[13px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)] md:flex"
         >
           <NavLinks items={items} />

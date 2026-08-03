@@ -155,12 +155,12 @@ export function IntroOverlay() {
           {t('kicker')}
         </p>
 
-        <h1
+        <p
           className="d-display mt-6 max-w-3xl text-balance text-[var(--color-ink)]"
           style={{ animation: 'terminal-line .6s ease .12s both' }}
         >
           {t('title')}
-        </h1>
+        </p>
 
         <div
           className="mt-12 flex flex-wrap items-center justify-center gap-4"

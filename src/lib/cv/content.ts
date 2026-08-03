@@ -10,7 +10,6 @@ const LABELS = {
     projects: 'Proyectos en producción',
     method: 'Cómo trabajo',
     profile: 'Perfil',
-    contact: 'Contacto',
   },
   en: {
     experience: 'Experience',
@@ -18,7 +17,6 @@ const LABELS = {
     projects: 'Projects in production',
     method: 'How I work',
     profile: 'Profile',
-    contact: 'Contact',
   },
 };
 
@@ -81,7 +79,6 @@ export function getCvContent(locale: CvLocale) {
     projectsLabel: L.projects,
     methodLabel: L.method,
     profileLabel: L.profile,
-    contactLabel: L.contact,
     tagline: m.footer.tagline,
     timeline: TIMELINE[locale],
   };

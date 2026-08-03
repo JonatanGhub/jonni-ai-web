@@ -5,6 +5,7 @@ import { Hologram } from '@/components/hologram';
 export async function Hero() {
   const t = await getTranslations('hero');
   const locale = await getLocale();
+  const u = await getTranslations('ui');
 
   return (
     <section
@@ -79,8 +80,8 @@ export async function Hero() {
           </div>
           {/* Anotación técnica bajo la foto */}
           <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink-faint)]">
-            <span>Fig. 01</span>
-            <span>Castellón · ES</span>
+            <span>{u('figure')}</span>
+            <span>{u('location')}</span>
           </div>
         </div>
       </div>

@@ -350,5 +350,15 @@
     },
     "send": "Send via WhatsApp",
     "sendNote": "The button opens WhatsApp with your message ready. Review it and hit send."
+  },
+  "ui": {
+    "emailLabel": "email",
+    "copy": "copy",
+    "copied": "✓ copied",
+    "linkLabel": "Email",
+    "navSections": "Sections",
+    "navSocial": "Social",
+    "figure": "Fig. 01",
+    "location": "Castellón · ES"
   }
 }

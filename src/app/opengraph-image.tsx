@@ -4,7 +4,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const NAME = 'Jonatan García Ripollés';
-const ROLE = 'Agentic Developer · AI Expert · CEO & Founder de NeoNexAI AGENCY';
+const ROLE = 'Ingeniero en Tecnologías Industriales · Agentic Developer · AI Expert';
 
 async function loadGoogleFont(family: string, weight: number, text: string) {
   const url = `https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`;

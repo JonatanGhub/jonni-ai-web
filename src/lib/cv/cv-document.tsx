@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     lineHeight: 1.45,
     color: COPPER,
     marginTop: 7,
-    maxWidth: 300,
+    maxWidth: 340,
   },
   photo: { width: 82, height: 104, objectFit: 'cover', borderRadius: 2 },
   photoFrame: { padding: 3, borderWidth: 0.8, borderColor: COPPER_SOFT, borderRadius: 3 },
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
   },
   footerText: { fontFamily: 'PlexMono', fontSize: 7, color: INK_FAINT },
   footerRight: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  qr: { width: 25, height: 25 },
+  qr: { width: 34, height: 34 },
 });
 
 /**
