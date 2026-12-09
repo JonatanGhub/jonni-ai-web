@@ -1,0 +1,73 @@
+---
+import Legal from '../../../layouts/Legal.astro';
+import { EMAIL, OWNER } from '../../../config';
+---
+<Legal lang="en" title="Privacy policy" path="/en/privacy/" alt="/privacidad/" updated="7 December 2026">
+  <p>This policy explains how personal data is handled on this site, under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 on data protection and digital rights (LOPDGDD).</p>
+
+  <h2>1. Controller</h2>
+  <ul>
+    <li>Controller: {OWNER} (private individual).</li>
+    <li>Contact for any privacy matter: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+  </ul>
+
+  <h2>2. What data, why, and on what legal basis</h2>
+  <h3>a) Contact form and email</h3>
+  <ul>
+    <li><b>Data:</b> your name, email address and the content of your message.</li>
+    <li><b>Purpose:</b> reading and replying to your message (for example a job offer or a collaboration).</li>
+    <li><b>Legal basis:</b> your consent (Art. 6(1)(a) GDPR), given by ticking the box and sending the form, or by emailing me. You can withdraw it at any time by writing to me; this does not affect earlier processing.</li>
+    <li><b>Retention:</b> as long as needed to handle your enquiry and at most 12 months after the last contact; then it is deleted.</li>
+    <li><b>Anti-spam:</b> to prevent abuse, the server limits the number of submissions per IP address. The IP is only used temporarily in memory for that limit and is not stored with your message.</li>
+  </ul>
+  <h3>b) Visit statistics (Umami, no cookies)</h3>
+  <ul>
+    <li>I use <b>Umami</b>, an open-source analytics tool <b>hosted on my own server</b> (stats.jonni-ai.com). It uses no cookies, stores nothing on your device, does not keep your full IP address and does not track you across websites.</li>
+    <li><b>Data:</b> page visited, referring site, browser, operating system and device type, language and approximate country or region (derived from the IP, which is discarded). Visits are grouped with an anonymous identifier computed with a periodically rotating key, so it cannot identify you.</li>
+    <li><b>Purpose:</b> knowing, in aggregate, how many people visit the site, which sections interest them and how often the CV is downloaded.</li>
+    <li><b>Legal basis:</b> legitimate interest (Art. 6(1)(f) GDPR) in understanding the site's audience with minimal impact on your privacy. If your browser sends a "Do Not Track" signal, nothing is recorded.</li>
+    <li><b>Retention:</b> at most 24 months.</li>
+  </ul>
+  <h3>c) Server logs</h3>
+  <ul>
+    <li>The web server keeps technical logs (IP address, date, requested page and browser) to keep the site secure and working.</li>
+    <li><b>Legal basis:</b> legitimate interest in the security of the site (Art. 6(1)(f) GDPR). <b>Retention:</b> about 14 days, then deleted automatically.</li>
+  </ul>
+
+  <h3>d) Chat with the AI assistant ("Chat with my CV")</h3>
+  <ul>
+    <li>The chat is optional: it is only used if you type in it. It is an <b>artificial intelligence</b> assistant that answers about my professional profile; its answers may contain mistakes.</li>
+    <li><b>Data:</b> the text you type in the chat (plus the latest messages of the current conversation, for context) and your technical IP address.</li>
+    <li><b>Purpose:</b> to generate the answer to your question. To do so, your message is sent through my server to the AI provider <b>Groq, Inc. (United States)</b>, which runs the language model.</li>
+    <li><b>Legal basis:</b> your consent (art. 6.1.a GDPR), given by sending a message after reading the notice shown in the chat itself. You can stop using it at any time.</li>
+    <li><b>Retention:</b> <b>this site does not store conversations</b>: there is no database or log with the content, and the conversation only exists in your browser's memory until you close or reload the page. The IP is only used temporarily in memory to limit the number of questions per person. According to its terms, Groq does not retain inputs and outputs by default nor use them to train its models, although it may keep temporary technical logs (up to 30 days) for reliability and abuse prevention.</li>
+    <li><b>International transfer:</b> as Groq is based in the US, the transfer relies on the European Commission's standard contractual clauses included in its data processing agreement.</li>
+    <li><b>Recommendation:</b> do not type sensitive personal data in the chat; to contact me, use the form.</li>
+  </ul>
+
+  <h2>3. Cookies and local storage</h2>
+  <p>This site <b>uses no cookies</b>, first- or third-party, which is why there is no cookie notice or banner. It only keeps, in your browser's local storage (<i>localStorage</i>), the visual style you choose and a temporary copy of the public data of my GitHub repositories so the page loads faster. These contain no personal data, are never sent anywhere and are needed for the feature you ask for (Art. 22(2) LSSI-CE). The chat stores nothing in your browser. You can clear this data in your browser settings.</p>
+
+  <h2>4. Recipients and processors</h2>
+  <ul>
+    <li>I do not share your data with third parties unless required by law.</li>
+    <li><b>Hostinger</b> (Hostinger International Ltd.) provides the server that hosts the website, the form and the statistics, acting as processor. The server is in a data centre in France (European Union).</li>
+    <li><b>Brevo</b> (Sendinblue SAS, France, European Union) is the processor that sends the notification email when a message arrives through the contact form. It receives the name, email address and message content solely to forward them to me.</li>
+    <li><b>Microsoft</b> (Outlook.com) is the provider of this site's public email address: it receives the messages you send me directly by email. Any international transfers rely on the EU-US Data Privacy Framework and the European Commission's standard contractual clauses.</li>
+    <li><b>Groq, Inc.</b> (US) provides the chat's AI service as processor: it only receives the text of your chat messages, not your name or email. See section 2d.</li>
+    <li>Public GitHub data is fetched by my server; your browser does not connect to GitHub when viewing the page.</li>
+    <li>If you click external links (LinkedIn, GitHub or other websites), those sites' privacy policies apply.</li>
+  </ul>
+
+  <h2>5. Your rights</h2>
+  <p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability, and withdraw your consent, by writing to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. I will reply within one month at the latest.</p>
+  <p>If you believe your rights have not been properly handled, you can lodge a complaint with the <b>Spanish Data Protection Agency</b> (AEPD), C/ Jorge Juan 6, 28001 Madrid, Spain, <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+
+  <h2>6. Other</h2>
+  <ul>
+    <li>I make no automated decisions and build no profiles with your data.</li>
+    <li>The site is not aimed at children under 14 (Art. 7 LOPDGDD).</li>
+    <li>The whole site uses an encrypted connection (HTTPS).</li>
+    <li>If this policy changes, I will update the date above.</li>
+  </ul>
+</Legal>

@@ -1,0 +1,47 @@
+/* 07 · Dark tech / terminal — GitHub-dark palette, console windows, mono type */
+[data-theme=terminal]{
+ color-scheme:dark;
+ --font:'IBM Plex Sans',system-ui,sans-serif;--font-head:'JetBrains Mono Variable',ui-monospace,monospace;--font-ui:'JetBrains Mono Variable',ui-monospace,monospace;
+ --g:#3fb950;--c:#58a6ff;--a:#e3b341;--m:#d2a8ff;
+ --bg:#0d1117;--fg:#c9d1d9;--fg2:#c9d1d9;--mu:#8b949e;--h1:#fff;--hl:#58a6ff;--strong:#e3b341;
+ --acc:#238636;--on-acc:#fff;--acc2:#3fb950;--hd:#8b949e;--role-fg:#3fb950;--sub:#e3b341;--sub2:#d2a8ff;--k:#58a6ff;--link:#58a6ff;--blk-h:#d2a8ff;--quote:#d2a8ff;--focus:#58a6ff;
+ --radius:10px;--line:#30363d;--bullet:#3fb950;
+ --card-bg:#161b22;--card-bd:#30363d;--card-sh:0 0 0 1px rgba(0,0,0,.2),0 16px 40px rgba(0,0,0,.35);
+ --tb-bg:rgba(22,27,34,.92);--tb-bd:#30363d;--tb-blur:blur(8px);--tb-sh:0 10px 30px rgba(0,0,0,.45);--tb-radius:10px;
+ --seg-hover:#21262d;--seg-on:#0d1117;--seg-on-fg:#3fb950;--seg-on-sh:inset 0 0 0 1px #3fb950;--seg-radius:6px;
+ --photo-ring:#0d1117;--photo-radius:8px;--photo-pad:5px;--photo-filter:grayscale(1) contrast(1.05);--photo-sh:0 0 0 2px #3fb950,0 0 30px rgba(63,185,80,.25);
+ --chip-bg:#0d1117;--chip-bd:#30363d;--chip-fg:#c9d1d9;--chip-radius:6px;
+ --job-bg:#0d1117;--job-bd:#30363d;
+ --item-bg:#0d1117;--item-bd:#30363d;--item-hover-sh:0 0 0 1px #3fb950;
+ --dot:#21262d;--dot-on:#3fb950;--dot-sh:0 0 8px rgba(63,185,80,.7);--bar:repeating-linear-gradient(90deg,#3fb950 0 6px,#238636 6px 8px);
+}
+[data-theme=terminal] .bg{background-color:#0d1117;background-image:linear-gradient(rgba(63,185,80,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(63,185,80,.05) 1px,transparent 1px);background-size:24px 24px}
+[data-theme=terminal] .card{padding-top:0;overflow:hidden}
+[data-theme=terminal] .hd{margin:0 calc(-1 * clamp(18px,2.2vw,26px)) 16px;padding:10px clamp(18px,2.2vw,26px);background:#1c2330;border-bottom:1px solid #30363d;font-family:var(--font-ui);font-size:.78rem;font-weight:600;letter-spacing:.02em;text-transform:lowercase;color:#8b949e}
+[data-theme=terminal] .hd::before{content:'';width:11px;height:11px;border-radius:50%;background:#ff5f56;box-shadow:17px 0 0 #ffbd2e,34px 0 0 #27c93f;margin-right:40px;flex:none}
+[data-theme=terminal] .hero{padding-top:clamp(20px,3.2vw,38px);border-color:#2ea043;box-shadow:0 0 0 1px rgba(63,185,80,.35),0 0 40px rgba(63,185,80,.14)}
+[data-theme=terminal] .quote{padding-top:clamp(18px,2.2vw,26px)}
+[data-theme=terminal] h1{font-size:clamp(1.7rem,3.8vw,3rem);font-weight:700;letter-spacing:-.03em}
+[data-theme=terminal] .prompt{display:inline;color:#3fb950}
+[data-theme=terminal] .caret{display:inline-block;width:.55em;height:.9em;margin-left:.12em;vertical-align:-.08em;background:#3fb950}
+[data-theme=terminal] .role::before{content:'$ ';color:#8b949e}
+[data-theme=terminal] .blk h4{font-family:var(--font-ui);font-size:.95rem;font-weight:600}
+[data-theme=terminal] .blk h4::before{content:'## ';color:#8b949e}
+[data-theme=terminal] .sub{text-transform:lowercase;letter-spacing:.02em}
+[data-theme=terminal] .sub::before{content:'// ';color:#8b949e}
+[data-theme=terminal] .sc h3{text-transform:lowercase;letter-spacing:.02em;border-bottom-style:dashed}
+[data-theme=terminal] .job{border:0;border-left:3px solid #3fb950;border-radius:0}
+[data-theme=terminal] .prior{border-left-color:#e3b341}
+[data-theme=terminal] .co,[data-theme=terminal] .contact,[data-theme=terminal] .item .k,[data-theme=terminal] .lang i,[data-theme=terminal] .edu .o span{font-family:var(--font-ui);font-size:.85rem}
+[data-theme=terminal] .co b{color:#e3b341}
+[data-theme=terminal] .blk li::before,[data-theme=terminal] .lab li::before,[data-theme=terminal] .list li::before{content:'>';width:auto;height:auto;top:0;left:0;background:none;color:#3fb950;font-family:var(--font-ui);font-weight:700}
+[data-theme=terminal] .blk li::before{content:'+'}
+[data-theme=terminal] .dots i{border-radius:2px}
+[data-theme=terminal] .bar{border-radius:2px;border:1px solid #30363d;background:#0d1117;height:10px}
+[data-theme=terminal] .bar b{border-radius:0}
+[data-theme=terminal] .btn-dl{font-family:var(--font-ui);border:1px solid rgba(240,246,252,.1)}
+[data-theme=terminal] ::selection{background:#3fb950;color:#0d1117}
+@media (prefers-reduced-motion:no-preference){
+ [data-theme=terminal] .caret{animation:blink 1.05s steps(1) infinite}
+}
+@keyframes blink{50%{opacity:0}}

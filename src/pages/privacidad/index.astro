@@ -1,0 +1,73 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { EMAIL, OWNER } from '../../config';
+---
+<Legal lang="es" title="Política de privacidad" path="/privacidad/" alt="/en/privacy/" updated="7 de diciembre de 2026">
+  <p>Esta política explica cómo trato los datos personales en este sitio, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li>Responsable: {OWNER} (particular).</li>
+    <li>Contacto para cualquier cuestión de privacidad: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+  </ul>
+
+  <h2>2. Qué datos trato, para qué y con qué base legal</h2>
+  <h3>a) Formulario de contacto y correo electrónico</h3>
+  <ul>
+    <li><b>Datos:</b> nombre, dirección de correo electrónico y el contenido de tu mensaje.</li>
+    <li><b>Finalidad:</b> leer y responder a tu mensaje (por ejemplo, una propuesta de empleo o colaboración).</li>
+    <li><b>Base legal:</b> tu consentimiento (art. 6.1.a RGPD), que das al marcar la casilla y enviar el formulario, o al escribirme por correo. Puedes retirarlo cuando quieras escribiéndome, sin que afecte a lo tratado antes.</li>
+    <li><b>Conservación:</b> el tiempo necesario para gestionar tu consulta y, como máximo, 12 meses desde el último contacto; después se borran.</li>
+    <li><b>Antispam:</b> para evitar abusos, el servidor limita el número de envíos por dirección IP. La IP se usa solo de forma temporal en memoria para ese límite y no se guarda junto a tu mensaje.</li>
+  </ul>
+  <h3>b) Estadísticas de visitas (Umami, sin cookies)</h3>
+  <ul>
+    <li>Uso <b>Umami</b>, una herramienta de analítica de código abierto <b>instalada en mi propio servidor</b> (stats.jonni-ai.com). No usa cookies ni almacena nada en tu dispositivo, no guarda tu dirección IP completa y no te sigue entre sitios web.</li>
+    <li><b>Datos:</b> página visitada, web de procedencia, tipo de navegador, sistema operativo y dispositivo, idioma y país o región aproximados (deducidos de la IP, que se descarta). Las visitas se agrupan mediante un identificador anónimo calculado con una clave que cambia periódicamente, por lo que no permite identificarte.</li>
+    <li><b>Finalidad:</b> saber de forma agregada cuántas personas visitan la web, qué secciones interesan y cuántas veces se descarga el CV.</li>
+    <li><b>Base legal:</b> interés legítimo (art. 6.1.f RGPD) en conocer la audiencia de la web con el mínimo impacto en tu privacidad. Si tu navegador envía la señal «Do Not Track», no se registra nada.</li>
+    <li><b>Conservación:</b> como máximo 24 meses.</li>
+  </ul>
+  <h3>c) Registros técnicos del servidor</h3>
+  <ul>
+    <li>El servidor web guarda registros técnicos (dirección IP, fecha, página solicitada y navegador) para garantizar la seguridad y el buen funcionamiento del sitio.</li>
+    <li><b>Base legal:</b> interés legítimo en la seguridad de la web (art. 6.1.f RGPD). <b>Conservación:</b> unos 14 días, tras los que se eliminan automáticamente.</li>
+  </ul>
+
+  <h3>d) Chat con el asistente de IA («Chatea con mi CV»)</h3>
+  <ul>
+    <li>El chat es opcional: solo se usa si tú escribes en él. Es un asistente de <b>inteligencia artificial</b> que responde sobre mi perfil profesional; sus respuestas pueden contener errores.</li>
+    <li><b>Datos:</b> el texto que escribes en el chat (y los últimos mensajes de la conversación en curso, para dar contexto) y tu dirección IP técnica.</li>
+    <li><b>Finalidad:</b> generar la respuesta a tu pregunta. Para ello, el mensaje se envía a través de mi servidor al proveedor de IA <b>Groq, Inc. (Estados Unidos)</b>, que ejecuta el modelo de lenguaje.</li>
+    <li><b>Base legal:</b> tu consentimiento (art. 6.1.a RGPD), que das al enviar un mensaje tras leer el aviso que se muestra en el propio chat. Puedes dejar de usarlo en cualquier momento.</li>
+    <li><b>Conservación:</b> <b>esta web no guarda las conversaciones</b>: no hay base de datos ni registros con el contenido, y la conversación solo existe en la memoria de tu navegador hasta que cierras o recargas la página. La IP se usa solo temporalmente en memoria para limitar el número de preguntas por persona. Según sus condiciones, Groq no conserva por defecto las entradas y salidas ni las usa para entrenar sus modelos, aunque puede mantener registros técnicos temporales (hasta 30 días) por motivos de fiabilidad y prevención de abusos.</li>
+    <li><b>Transferencia internacional:</b> como Groq está en EE. UU., la transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea incluidas en su contrato de encargo del tratamiento.</li>
+    <li><b>Recomendación:</b> no escribas en el chat datos personales sensibles; si quieres contactarme, usa el formulario.</li>
+  </ul>
+
+  <h2>3. Cookies y almacenamiento local</h2>
+  <p>Este sitio <b>no utiliza cookies</b>, ni propias ni de terceros, y por eso no muestra un aviso o banner de cookies. Solo guarda en el almacenamiento local de tu navegador (<i>localStorage</i>) el estilo visual que eliges y una copia temporal de los datos públicos de mis repositorios de GitHub, para que la página cargue más rápido. No contienen datos personales, no se envían a nadie y son necesarios para el funcionamiento que tú pides (art. 22.2 LSSI-CE). El chat no guarda nada en tu navegador. Puedes borrar estos datos desde la configuración de tu navegador.</p>
+
+  <h2>4. Destinatarios y encargados del tratamiento</h2>
+  <ul>
+    <li>No cedo tus datos a terceros salvo obligación legal.</li>
+    <li><b>Hostinger</b> (Hostinger International Ltd.) presta el servidor donde se alojan la web, el formulario y las estadísticas, como encargado del tratamiento. El servidor está en un centro de datos de Francia (Unión Europea).</li>
+    <li><b>Brevo</b> (Sendinblue SAS, Francia, Unión Europea) es el encargado del tratamiento que envía el aviso por correo cuando llega un mensaje del formulario de contacto. Recibe el nombre, la dirección de correo y el contenido del mensaje, únicamente para hacérmelo llegar.</li>
+    <li><b>Microsoft</b> (Outlook.com) es el proveedor de la dirección de correo pública de este sitio: recibe los mensajes que me envías directamente por correo. Las posibles transferencias internacionales se amparan en el Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea.</li>
+    <li><b>Groq, Inc.</b> (EE. UU.) presta el servicio de IA del chat como encargado del tratamiento: recibe únicamente el texto de tus mensajes en el chat, no tu nombre ni tu correo. Ver apartado 2d.</li>
+    <li>Los datos públicos de GitHub se consultan desde mi servidor; tu navegador no se conecta a GitHub al ver la página.</li>
+    <li>Si haces clic en enlaces externos (LinkedIn, GitHub u otras webs), se aplican las políticas de privacidad de esos sitios.</li>
+  </ul>
+
+  <h2>5. Tus derechos</h2>
+  <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar tu consentimiento, escribiendo a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Te responderé en el plazo máximo de un mes.</p>
+  <p>Si consideras que no he atendido correctamente tus derechos, puedes presentar una reclamación ante la <b>Agencia Española de Protección de Datos</b> (AEPD), C/ Jorge Juan 6, 28001 Madrid, <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+
+  <h2>6. Otros</h2>
+  <ul>
+    <li>No tomo decisiones automatizadas ni elaboro perfiles con tus datos.</li>
+    <li>La web no está dirigida a menores de 14 años (art. 7 LOPDGDD).</li>
+    <li>Toda la web funciona con conexión cifrada (HTTPS).</li>
+    <li>Si cambia esta política, actualizaré la fecha de arriba.</li>
+  </ul>
+</Legal>

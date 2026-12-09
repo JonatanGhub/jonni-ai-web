@@ -1,0 +1,665 @@
+{
+ "flags": {
+  "MCP_LINKS": true,
+  "OUTLOOK_MCP": false,
+  "AVAILABILITY": null
+ },
+ "linkedin": "https://www.linkedin.com/in/jonatan-garcia-ripolles/",
+ "mcp_repos": {
+  "Presto": "https://github.com/JonatanGhub/presto-mcp-server",
+  "Beebole": "https://github.com/JonatanGhub/beebole-mcp",
+  "SketchUp": "https://github.com/JonatanGhub/sketchup-mcp"
+ },
+ "email": "j.garcia.r93@outlook.com",
+ "github": "https://github.com/JonatanGhub",
+ "langs": {
+  "es": {
+   "lang": "es",
+   "file": "ES",
+   "headline": "Ingeniero de Eficiencia Energética<br>Automatización de procesos e IA aplicada",
+   "side_role": "Ingeniero Industrial",
+   "side_sub": "Eficiencia energética · Automatización con IA",
+   "contact": "Contacto",
+   "location": "Castellón de la Plana",
+   "langs_t": "Idiomas",
+   "langs": [
+    {
+     "name": "Español",
+     "level": "Nativo",
+     "pct": 100
+    },
+    {
+     "name": "Valenciano / Catalán",
+     "level": "Nativo",
+     "pct": 100
+    },
+    {
+     "name": "Inglés",
+     "level": "B2",
+     "pct": 65
+    }
+   ],
+   "soft_t": "Competencias personales",
+   "soft": [
+    "Liderazgo técnico",
+    "Gestión de proyectos",
+    "Comunicación efectiva",
+    "Resolución de problemas",
+    "Trabajo bajo presión",
+    "Aprendizaje continuo",
+    "Pensamiento analítico"
+   ],
+   "other_t": "Otros datos",
+   "other": [
+    "Vehículo 0 emisiones",
+    "Carné de conducir B",
+    "Interés en agentes autónomos, IA local y open-source",
+    "Deporte: gimnasio y calistenia, pádel, enduro MTB"
+   ],
+   "certs_t": "Certificados y cursos",
+   "certs": [
+    {
+     "text": "En preparación desde noviembre 2026: Claude Certified Architect – Foundations (Anthropic)",
+     "url": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+    },
+    {
+     "text": "Trabajos en altura",
+     "url": null
+    },
+    {
+     "text": "Cálculo de huella de carbono (ISO 14064)",
+     "url": null
+    },
+    {
+     "text": "ISO 50001 – Sistemas de gestión de la energía",
+     "url": null
+    },
+    {
+     "text": "ChatGPT en Excel",
+     "url": null
+    },
+    {
+     "text": "Copilot para Microsoft 365",
+     "url": null
+    },
+    {
+     "text": "Outlook avanzado",
+     "url": null
+    },
+    {
+     "text": "+500 h de autoformación en IA y automatización agéntica",
+     "url": null
+    }
+   ],
+   "profile_t": "Perfil",
+   "profile": "Ingeniero Industrial (máster por la Universitat Jaume I) con dos años de experiencia en <b>eficiencia energética</b> y dirección de proyectos técnicos, y responsable de los <b>procesos y la automatización con IA</b> en iGEX. Autodidacta: todo lo que sé de IA y automatización lo he aprendido en mi trabajo diario y en mi tiempo libre, construyendo soluciones reales. Diseño flujos en n8n, sistemas agénticos con modelos de IA (LLMs) y conectores MCP propios para que el equipo deje de hacer tareas repetitivas. Considero que la <b>supervisión humana (human-in-the-loop)</b> es esencial en cualquier trabajo gestionado o apoyado por IA: la máquina ejecuta, yo reviso, itero y valido el resultado.",
+   "exp_t": "Experiencia laboral",
+   "job_title": "Ingeniero de Eficiencia Energética y Project Manager",
+   "job_title2": "Responsable de Automatización e IA aplicada a procesos",
+   "company": "iGEX Estudios · Castellón",
+   "period": "Abril 2024 – Actualidad",
+   "blocks": [
+    {
+     "title": "Eficiencia energética y gestión de proyectos",
+     "items": [
+      "Planificación y coordinación en paralelo de auditorías energéticas, certificaciones y propuestas de mejora.",
+      "Sistemas térmicos complejos (climatización, calderas industriales, HVAC) y energías renovables (solar térmica y fotovoltaica, aerotermia, biomasa).",
+      "Relación directa con clientes, proveedores y equipos técnicos; seguimiento de KPIs, presupuestos y plazos; informes técnicos y presentaciones.",
+      "Manejo de analizadores de redes, cámaras termográficas y software técnico (Metrel Power View, Aislam, HULC)."
+     ]
+    },
+    {
+     "title": "Automatización de procesos con n8n",
+     "items": [
+      "Gestión de tickets de gasto con <b>OCR</b> y registro automático en el CRM.",
+      "Revisión de correo y recordatorios automáticos para enviar seguimientos a clientes.",
+      "Integración mediante <b>APIs</b> para traspasar información de n8n al software de gestión propio de la empresa.",
+      "Registro automático en el CRM propio de las facturas y ofertas recibidas en administración.",
+      "Automatización documental con Python y n8n: una tarea de 2 horas pasó a 5 minutos."
+     ]
+    },
+    {
+     "title": "Sistemas de IA aplicada y agentes",
+     "items": [
+      "Creación de <b>sistemas agénticos</b> que asisten al empleado en gestión de proyectos, gestión documental y redacción profesional de documentación.",
+      "Creación de <b>agentes de IA de atención al cliente</b> por teléfono (agentes de voz que atienden llamadas), WhatsApp, correo electrónico y widgets de chat emergentes en las webs.",
+      "Desarrollo de <b>conectores MCP personalizados</b> en local para conectar los modelos con las herramientas de trabajo.",
+      "Apoyo en la creación de un módulo de desarrollo propio para un departamento concreto.",
+      "Gestión de la <b>formación y la documentación</b> exigidas por el <b>Reglamento europeo de IA (AI Act)</b> para las empresas que usan IA, y criterio sobre el tratamiento de datos y la confidencialidad de la información sensible cuando se procesa con IA."
+     ]
+    }
+   ],
+   "job2": "Camarero y ayudante de cocina",
+   "co2": "Restaurante La Terraseta del Temple",
+   "per2": "2019 – 2023",
+   "job2d": "Restaurante reconocido con un Solete de la Guía Repsol. Atención al cliente, trabajo bajo presión y coordinación en un equipo dinámico.",
+   "edu_t": "Formación académica",
+   "edu": [
+    {
+     "title": "Máster en Ingeniería Industrial",
+     "org": "Universitat Jaume I (UJI)",
+     "period": "2022 – 2024",
+     "detail": ""
+    },
+    {
+     "title": "Grado en Ingeniería en Tecnologías Industriales",
+     "org": "Universitat Jaume I (UJI)",
+     "period": "2018 – 2022",
+     "detail": "Intensificación en Energía y Medio Ambiente"
+    }
+   ],
+   "proj_t": "Proyectos y laboratorio de IA",
+   "lab_t": "Práctica y laboratorio",
+   "lab": [
+    {
+     "k": "Claude Code, Cursor y OpenAI Codex",
+     "v": "Desarrollo agéntico diario en estos entornos de agentes y código."
+    },
+    {
+     "k": "Grok Bot",
+     "v": "Asistente personal de IA; configuro conectores, skills y rutinas."
+    },
+    {
+     "k": "Ollama e IA local",
+     "v": "Desarrollo con modelos de IA ejecutados en local."
+    },
+    {
+     "k": "n8n e integraciones API",
+     "v": "Diseño y prueba de flujos e integraciones entre sistemas."
+    },
+    {
+     "k": "Servidores y despliegue",
+     "v": "Administración de un VPS Linux con Docker, nginx, DNS, SSH, certificados SSL y publicación de webs (Hostinger)."
+    }
+   ],
+   "mcp_t": "Conectores MCP propios",
+   "mcp": [
+    {
+     "k": "Presto",
+     "v": "Análisis de presupuestos BC3 (FIEBDC-3) y automatización del software Presto."
+    },
+    {
+     "k": "Beebole",
+     "v": "Control horario: herramientas curadas y acceso a la API GraphQL."
+    },
+    {
+     "k": "SketchUp",
+     "v": "Control de SketchUp desde un cliente MCP con superficie de acciones acotada."
+    }
+   ],
+   "outlook_mcp": {
+    "k": "Outlook (local)",
+    "v": "Conector MCP local para Outlook, con firma y estilo personalizados y más opciones."
+   },
+   "web_t": "Webs desarrolladas",
+   "webs": [
+    {
+     "name": "igex.es",
+     "url": "https://igex.es",
+     "desc": "Sitio corporativo de iGEX, consultora de eficiencia energética."
+    },
+    {
+     "name": "exclusivas-energeticas.com",
+     "url": "https://exclusivas-energeticas.com",
+     "desc": "Web de Exclusivas Energéticas, empresa de gestión energética y software de gestión."
+    },
+    {
+     "name": "gladiusgym.es",
+     "url": "https://gladiusgym.es",
+     "desc": "Web de Gladius Gym: salas, clases dirigidas y artes marciales."
+    },
+    {
+     "name": "biowarrior.es",
+     "url": "https://biowarrior.es",
+     "desc": "Tienda online de suplementación y nutrición deportiva."
+    }
+   ],
+   "skills_t": "Habilidades técnicas",
+   "skills": [
+    {
+     "cat": "IA aplicada y agentes",
+     "items": [
+      {
+       "name": "Prompt engineering",
+       "level": 4
+      },
+      {
+       "name": "Sistemas agénticos (Claude)",
+       "level": 4
+      },
+      {
+       "name": "Conectores MCP",
+       "level": 4
+      },
+      {
+       "name": "Context engineering",
+       "level": 4
+      },
+      {
+       "name": "RAG",
+       "level": 3
+      },
+      {
+       "name": "Loop engineering",
+       "level": 2
+      }
+     ]
+    },
+    {
+     "cat": "Automatización e integración",
+     "items": [
+      {
+       "name": "n8n (flujos y OCR)",
+       "level": 4
+      },
+      {
+       "name": "Desarrollo web (Next.js, React)",
+       "level": 3
+      },
+      {
+       "name": "APIs e integraciones",
+       "level": 3
+      },
+      {
+       "name": "Python",
+       "level": 3
+      },
+      {
+       "name": "JavaScript / TypeScript",
+       "level": 3
+      },
+      {
+       "name": "Docker",
+       "level": 3
+      },
+      {
+       "name": "Servidores y despliegue (VPS, Linux, nginx, DNS, SSH)",
+       "level": 3
+      }
+     ]
+    },
+    {
+     "cat": "Gestión y datos",
+     "items": [
+      {
+       "name": "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+       "level": 4
+      },
+      {
+       "name": "Gestión de proyectos (ClickUp, Notion, Slack)",
+       "level": 4
+      },
+      {
+       "name": "Análisis de datos con Python (pandas)",
+       "level": 3
+      },
+      {
+       "name": "Automatización de documentos e informes",
+       "level": 4
+      },
+      {
+       "name": "Gobernanza de datos e IA (RGPD, AI Act)",
+       "level": 3
+      },
+      {
+       "name": "SQL",
+       "level": 3
+      }
+     ]
+    },
+    {
+     "cat": "Ingeniería energética",
+     "items": [
+      {
+       "name": "Sistemas térmicos",
+       "level": 4
+      },
+      {
+       "name": "Auditorías energéticas",
+       "level": 4
+      },
+      {
+       "name": "Energías renovables",
+       "level": 3
+      },
+      {
+       "name": "Software técnico (HULC, Aislam, Metrel)",
+       "level": 3
+      },
+      {
+       "name": "ISO 50001 y huella de carbono",
+       "level": 3
+      }
+     ]
+    }
+   ],
+   "links_t": "Enlaces",
+   "footer": "Curriculum Vitae actualizado a diciembre de 2026",
+   "quote": "«La tecnología evoluciona exponencialmente: quien aprende a adaptarse y a aprovecharla liderará el futuro. El aprendizaje continuo es lo más valioso.»"
+  },
+  "en": {
+   "lang": "en",
+   "file": "EN",
+   "headline": "Energy Efficiency Engineer<br>Process Automation &amp; Applied AI",
+   "side_role": "Industrial Engineer",
+   "side_sub": "Energy efficiency · AI-driven automation",
+   "contact": "Contact",
+   "location": "Castellón de la Plana, Spain",
+   "langs_t": "Languages",
+   "langs": [
+    {
+     "name": "Spanish",
+     "level": "Native",
+     "pct": 100
+    },
+    {
+     "name": "Valencian / Catalan",
+     "level": "Native",
+     "pct": 100
+    },
+    {
+     "name": "English",
+     "level": "B2",
+     "pct": 65
+    }
+   ],
+   "soft_t": "Personal skills",
+   "soft": [
+    "Technical leadership",
+    "Project management",
+    "Clear communication",
+    "Problem solving",
+    "Working under pressure",
+    "Continuous learning",
+    "Analytical thinking"
+   ],
+   "other_t": "Other details",
+   "other": [
+    "Zero-emission vehicle",
+    "Driving licence (B)",
+    "Interest in autonomous agents, local AI &amp; open source",
+    "Sport: gym &amp; calisthenics, padel, enduro MTB"
+   ],
+   "certs_t": "Certificates &amp; courses",
+   "certs": [
+    {
+     "text": "In preparation since November 2026: Claude Certified Architect – Foundations (Anthropic)",
+     "url": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+    },
+    {
+     "text": "Working at heights",
+     "url": null
+    },
+    {
+     "text": "Carbon footprint calculation (ISO 14064)",
+     "url": null
+    },
+    {
+     "text": "ISO 50001 – Energy management systems",
+     "url": null
+    },
+    {
+     "text": "ChatGPT in Excel",
+     "url": null
+    },
+    {
+     "text": "Copilot for Microsoft 365",
+     "url": null
+    },
+    {
+     "text": "Advanced Outlook",
+     "url": null
+    },
+    {
+     "text": "500+ hours of self-study in AI and agentic automation",
+     "url": null
+    }
+   ],
+   "profile_t": "Profile",
+   "profile": "Industrial Engineer (MSc, Universitat Jaume I) with two years of experience in <b>energy efficiency</b> and technical project management, and the person in charge of <b>processes and AI automation</b> at iGEX. Self-taught: everything I know about AI and automation I learned on the job and in my free time, by building real solutions. I design n8n workflows, agentic systems with AI models (LLMs) and custom MCP connectors so the team can stop doing repetitive work. I believe <b>human-in-the-loop</b> oversight is essential in any work managed or supported by AI: the machine executes, I review, iterate and sign off.",
+   "exp_t": "Professional experience",
+   "job_title": "Energy Efficiency Engineer &amp; Project Manager",
+   "job_title2": "Lead for Automation &amp; AI Applied to Processes",
+   "company": "iGEX Estudios · Castellón, Spain",
+   "period": "April 2024 – Present",
+   "blocks": [
+    {
+     "title": "Energy efficiency &amp; project management",
+     "items": [
+      "Planning and coordinating energy audits, certifications and improvement proposals in parallel.",
+      "Complex thermal systems (HVAC, industrial boilers) and renewables (solar thermal and PV, aerothermal, biomass).",
+      "Direct relationship with clients, suppliers and technical teams; tracking of KPIs, budgets and schedules; technical reports and presentations.",
+      "Hands-on with power analysers, thermal cameras and technical software (Metrel Power View, Aislam, HULC)."
+     ]
+    },
+    {
+     "title": "Process automation with n8n",
+     "items": [
+      "Expense-ticket handling with <b>OCR</b> and automatic registration in the CRM.",
+      "Email review and automatic reminders to send follow-ups to clients.",
+      "<b>API</b> integration to move data from n8n into the company’s in-house management software.",
+      "Automatic registration in the in-house CRM of invoices and offers received by the administration team.",
+      "Document automation with Python and n8n: a 2-hour task now takes 5 minutes."
+     ]
+    },
+    {
+     "title": "Applied AI systems &amp; agents",
+     "items": [
+      "Built <b>agentic systems</b> that help employees with project management, document management and professional document writing.",
+      "Built <b>AI customer-service agents</b> for phone (voice agents that answer calls), WhatsApp, email and pop-up chat widgets on websites.",
+      "Developed <b>custom local MCP connectors</b> linking models to everyday work tools.",
+      "Helped build an in-house development module for a specific department.",
+      "Managed the <b>training and documentation</b> required by the <b>EU AI Act</b> for companies that use AI, and I understand how to handle data and keep sensitive information confidential when it is processed with AI."
+     ]
+    }
+   ],
+   "job2": "Waiter &amp; kitchen assistant",
+   "co2": "La Terraseta del Temple restaurant",
+   "per2": "2019 – 2023",
+   "job2d": "Restaurant awarded a Solete by the Repsol Guide. Customer service, working under pressure and coordination in a fast-paced team.",
+   "edu_t": "Education",
+   "edu": [
+    {
+     "title": "MSc in Industrial Engineering",
+     "org": "Universitat Jaume I (UJI)",
+     "period": "2022 – 2024",
+     "detail": ""
+    },
+    {
+     "title": "BEng in Industrial Technologies Engineering",
+     "org": "Universitat Jaume I (UJI)",
+     "period": "2018 – 2022",
+     "detail": "Specialisation in Energy and Environment"
+    }
+   ],
+   "proj_t": "Projects and AI lab",
+   "lab_t": "Practice and lab",
+   "lab": [
+    {
+     "k": "Claude Code, Cursor and OpenAI Codex",
+     "v": "Daily agentic development in these agent and coding environments."
+    },
+    {
+     "k": "Grok Bot",
+     "v": "Personal AI assistant; I configure its connectors, skills and routines."
+    },
+    {
+     "k": "Ollama and local AI",
+     "v": "Development with AI models running locally."
+    },
+    {
+     "k": "n8n and API integrations",
+     "v": "Designing and testing workflows and integrations between systems."
+    },
+    {
+     "k": "Servers and deployment",
+     "v": "Administration of a Linux VPS with Docker, nginx, DNS, SSH, SSL certificates and website deployment (Hostinger)."
+    }
+   ],
+   "mcp_t": "Custom MCP connectors",
+   "mcp": [
+    {
+     "k": "Presto",
+     "v": "BC3 (FIEBDC-3) estimate analysis and Presto software automation."
+    },
+    {
+     "k": "Beebole",
+     "v": "Time tracking: curated tools plus access to the GraphQL API."
+    },
+    {
+     "k": "SketchUp",
+     "v": "Drives SketchUp from an MCP client with a bounded action surface."
+    }
+   ],
+   "outlook_mcp": {
+    "k": "Outlook (local)",
+    "v": "Local Outlook MCP connector, with a custom signature, style and further options."
+   },
+   "web_t": "Websites built",
+   "webs": [
+    {
+     "name": "igex.es",
+     "url": "https://igex.es",
+     "desc": "Corporate site for iGEX, an energy-efficiency consultancy."
+    },
+    {
+     "name": "exclusivas-energeticas.com",
+     "url": "https://exclusivas-energeticas.com",
+     "desc": "Site for Exclusivas Energéticas, an energy-management company and software vendor."
+    },
+    {
+     "name": "gladiusgym.es",
+     "url": "https://gladiusgym.es",
+     "desc": "Gladius Gym: training rooms, group classes and martial arts."
+    },
+    {
+     "name": "biowarrior.es",
+     "url": "https://biowarrior.es",
+     "desc": "Online store for sports supplements and nutrition."
+    }
+   ],
+   "skills_t": "Technical skills",
+   "skills": [
+    {
+     "cat": "Applied AI &amp; agents",
+     "items": [
+      {
+       "name": "Prompt engineering",
+       "level": 4
+      },
+      {
+       "name": "Agentic systems (Claude)",
+       "level": 4
+      },
+      {
+       "name": "MCP connectors",
+       "level": 4
+      },
+      {
+       "name": "Context engineering",
+       "level": 4
+      },
+      {
+       "name": "RAG",
+       "level": 3
+      },
+      {
+       "name": "Loop engineering",
+       "level": 2
+      }
+     ]
+    },
+    {
+     "cat": "Automation &amp; integration",
+     "items": [
+      {
+       "name": "n8n (workflows &amp; OCR)",
+       "level": 4
+      },
+      {
+       "name": "Web development (Next.js, React)",
+       "level": 3
+      },
+      {
+       "name": "APIs &amp; integrations",
+       "level": 3
+      },
+      {
+       "name": "Python",
+       "level": 3
+      },
+      {
+       "name": "JavaScript / TypeScript",
+       "level": 3
+      },
+      {
+       "name": "Docker",
+       "level": 3
+      },
+      {
+       "name": "Servers and deployment (VPS, Linux, nginx, DNS, SSH)",
+       "level": 3
+      }
+     ]
+    },
+    {
+     "cat": "Management &amp; data",
+     "items": [
+      {
+       "name": "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+       "level": 4
+      },
+      {
+       "name": "Project mgmt (ClickUp, Notion, Slack)",
+       "level": 4
+      },
+      {
+       "name": "Data analysis with Python (pandas)",
+       "level": 3
+      },
+      {
+       "name": "Document &amp; report automation",
+       "level": 4
+      },
+      {
+       "name": "Data &amp; AI governance (GDPR, AI Act)",
+       "level": 3
+      },
+      {
+       "name": "SQL",
+       "level": 3
+      }
+     ]
+    },
+    {
+     "cat": "Energy engineering",
+     "items": [
+      {
+       "name": "Thermal systems",
+       "level": 4
+      },
+      {
+       "name": "Energy audits",
+       "level": 4
+      },
+      {
+       "name": "Renewable energy",
+       "level": 3
+      },
+      {
+       "name": "Technical software (HULC, Aislam, Metrel)",
+       "level": 3
+      },
+      {
+       "name": "ISO 50001 &amp; carbon footprint",
+       "level": 3
+      }
+     ]
+    }
+   ],
+   "links_t": "Links",
+   "footer": "Curriculum Vitae updated December 2026",
+   "quote": "“Technology evolves exponentially: those who learn to adapt and make the most of it will lead the future. Continuous learning is what matters most.”"
+  }
+ }
+}

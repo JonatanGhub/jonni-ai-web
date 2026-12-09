@@ -1,0 +1,76 @@
+---
+import { GITHUB_USER, GITHUB_PROXY, GITHUB_ALLOW, GITHUB_UPCOMING } from '../config';
+import { snapshot } from '../github';
+import { UI, type Lang } from '../i18n';
+import { ICON } from '../icons';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const repos = await snapshot();
+const fmt = (d: string) => new Date(d).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+const present = new Set(repos.map((r) => r.name));
+const upcoming = GITHUB_UPCOMING.filter((n) => !present.has(n));
+const strings = { updated: t.ghUpdated, stars: t.ghStars, noDesc: t.ghNoDesc, soon: t.ghSoon, soonText: t.ghSoonText, snapshot: t.ghSnapshot, locale: lang === 'es' ? 'es-ES' : 'en-GB' };
+---
+<section class="card wide reveal" id="proyectos" aria-labelledby="h-gh">
+  <h2 class="hd" id="h-gh">{t.ghTitle}</h2>
+  <p class="intro">{t.ghIntro}</p>
+  <ul class="repos" id="repos" aria-live="polite">
+    {repos.map((r) => (
+      <li class="repo item">
+        <a class="k" href={r.html_url} target="_blank" rel="noopener">{r.name}<span class="ic ext" set:html={ICON.ext} /></a>
+        <p class="v">{r.description || t.ghNoDesc}</p>
+        <p class="meta">
+          {r.language && <span class="lang-dot">{r.language}</span>}
+          <span aria-label={`${r.stargazers_count} ${t.ghStars}`}>★ {r.stargazers_count}</span>
+          <span>{t.ghUpdated} <time datetime={r.pushed_at}>{fmt(r.pushed_at)}</time></span>
+        </p>
+      </li>
+    ))}
+    {upcoming.map((n) => (
+      <li class="repo item soon" data-soon={n}>
+        <span class="k">{n}</span>
+        <p class="v">{t.ghSoonText}</p>
+        <p class="meta"><span class="badge">{t.ghSoon}</span></p>
+      </li>
+    ))}
+  </ul>
+  <p class="gh-foot"><span id="gh-note" class="mu" hidden>{t.ghSnapshot}</span><a class="chip" href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener"><span class="ic" set:html={ICON.gh} />{t.ghAll}</a></p>
+</section>
+
+<script is:inline define:vars={{ user: GITHUB_USER, proxy: GITHUB_PROXY, allow: GITHUB_ALLOW, upcoming: GITHUB_UPCOMING, S: strings, ext: ICON.ext }}>
+  (function () {
+    var KEY = 'cv-gh-cache-v2', TTL = 3600e3, list = document.getElementById('repos');
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function pick(all) {
+      var isMcp = function (r) { return /mcp/i.test(r.name) || (r.topics || []).some(function (x) { return /mcp/i.test(x); }); };
+      var rank = function (r) { var i = allow.indexOf(r.name); return i === -1 ? (isMcp(r) ? 50 : 99) : i; };
+      return all.filter(function (r) { return !r.fork && !r.archived && (allow.indexOf(r.name) > -1 || isMcp(r)); })
+        .sort(function (a, b) { return rank(a) - rank(b) || (b.pushed_at > a.pushed_at ? 1 : -1); });
+    }
+    function render(repos) {
+      var have = {}; repos.forEach(function (r) { have[r.name] = 1; });
+      var html = repos.map(function (r) {
+        var d = new Date(r.pushed_at).toLocaleDateString(S.locale, { year: 'numeric', month: 'short', day: 'numeric' });
+        return '<li class="repo item"><a class="k" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '<span class="ic ext">' + ext + '</span></a>' +
+          '<p class="v">' + esc(r.description || S.noDesc) + '</p><p class="meta">' + (r.language ? '<span class="lang-dot">' + esc(r.language) + '</span>' : '') +
+          '<span aria-label="' + r.stargazers_count + ' ' + S.stars + '">★ ' + r.stargazers_count + '</span><span>' + S.updated + ' <time datetime="' + esc(r.pushed_at) + '">' + d + '</time></span></p></li>';
+      }).join('') + upcoming.filter(function (n) { return !have[n]; }).map(function (n) {
+        return '<li class="repo item soon"><span class="k">' + esc(n) + '</span><p class="v">' + S.soonText + '</p><p class="meta"><span class="badge">' + S.soon + '</span></p></li>';
+      }).join('');
+      if (repos.length) list.innerHTML = html;
+    }
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && Date.now() - c.t < TTL) { render(c.d); return; }
+    } catch (e) {}
+    fetch(proxy + '/users/' + user + '/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (all) {
+        var d = pick(all).map(function (r) { return { name: r.name, description: r.description, language: r.language, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at, html_url: r.html_url }; });
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        render(d);
+      })
+      .catch(function () { var n = document.getElementById('gh-note'); if (n) n.hidden = false; });
+  })();
+</script>

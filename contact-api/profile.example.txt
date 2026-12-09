@@ -1,0 +1,18 @@
+# Placeholder for the CV chat assistant's system prompt / profile.
+#
+# The real contact-api/profile.txt holds the instructions and professional
+# profile that the "Chat with my CV" assistant (contact-api/chat.py) uses.
+# It is not included in this repository.
+#
+# To run the chat backend, copy this file and write your own prompt:
+#   cp contact-api/profile.example.txt contact-api/profile.txt
+# or point the PROFILE_PATH environment variable at your prompt file.
+#
+# The Dockerfile copies contact-api/profile.txt into the image, so that file
+# must exist before `docker compose build`.
+
+You are an assistant on a personal CV website. Answer visitors' questions only
+about the site owner's professional profile, in the visitor's language, briefly
+and politely. Use only the information provided in this prompt and do not invent
+facts. If you do not know something, say so and invite the visitor to use the
+contact form.

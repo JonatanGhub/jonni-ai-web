@@ -1,0 +1,179 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/photo.png';
+import cv from '../data/cv.json';
+import { ICON } from '../icons';
+import { WHATSAPP_USERNAME, WHATSAPP_URL, LEGAL, CHAT_WIDGET } from '../config';
+import Projects from './Projects.astro';
+import Contact from './Contact.astro';
+import Chat from './Chat.astro';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L: any = (cv.langs as any)[lang];
+const t = UI[lang];
+const F = cv.flags as { AVAILABILITY: [string, string] | null; MCP_LINKS: boolean; OUTLOOK_MCP: boolean };
+const mcpRepos = (cv as any).mcp_repos as Record<string, string>;
+const mcpItems = [
+  ...L.mcp.map((m: any) => ({ ...m, url: F.MCP_LINKS ? (mcpRepos[m.k] || null) : null })),
+  ...(F.OUTLOOK_MCP ? [{ k: L.outlook_mcp.k, v: L.outlook_mcp.v, url: null }] : []),
+];
+const other = [...L.other, ...(F.AVAILABILITY ? [F.AVAILABILITY[lang === 'es' ? 0 : 1]] : [])];
+const liText = cv.linkedin.replace('https://www.', '').replace(/\/$/, '');
+const ghText = cv.github.replace('https://', '');
+const NAME = 'Jónatan García Ripollés';
+---
+<header class="hero card reveal" id="top">
+  <div class="photo">
+    <Picture src={photo} formats={['avif', 'webp']} widths={[160, 240, 320, 480]} sizes="(max-width: 720px) 140px, 200px" alt={lang === 'es' ? `Foto de ${NAME}` : `Photo of ${NAME}`} fallbackFormat="jpg" loading="eager" fetchpriority="high" />
+  </div>
+  <div class="id">
+    <p class="role">{L.side_role} <span>· {L.side_sub}</span></p>
+    <h1><span class="prompt" aria-hidden="true">~$ </span>{NAME}<span class="caret" aria-hidden="true"></span></h1>
+    <p class="hl" set:html={L.headline} />
+    <ul class="quick" aria-label={L.contact}>
+      <li><a class="chip" href="#contacto"><span class="ic" set:html={ICON.mail} />{t.email}</a></li>
+      <li><a class="chip" href={cv.linkedin} rel="me noopener" target="_blank"><span class="ic" set:html={ICON.in} />LinkedIn</a></li>
+      <li><a class="chip" href={cv.github} rel="me noopener" target="_blank"><span class="ic" set:html={ICON.gh} />GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout" id="cv">
+  <main class="main">
+    <section class="card reveal" aria-labelledby="h-profile">
+      <h2 class="hd" id="h-profile">{L.profile_t}</h2>
+      <p class="about" set:html={L.profile} />
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-exp">
+      <h2 class="hd" id="h-exp" set:html={L.exp_t} />
+      <div class="job">
+        <h3 class="t" set:html={L.job_title} />
+        <p class="t2" set:html={L.job_title2} />
+        <p class="co"><b set:html={L.company.split(' · ')[0]} /><em> · <Fragment set:html={L.company.split(' · ')[1]} /></em><span>{L.period}</span></p>
+      </div>
+      {L.blocks.map((b: any) => (
+        <div class="blk">
+          <h4 set:html={b.title} />
+          <ul>{b.items.map((x: string) => <li set:html={x} />)}</ul>
+        </div>
+      ))}
+      <div class="job prior">
+        <h3 class="t" set:html={L.job2} />
+        <p class="co"><b set:html={L.co2} /><span>{L.per2}</span></p>
+        <p class="d" set:html={L.job2d} />
+      </div>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-edu">
+      <h2 class="hd" id="h-edu" set:html={L.edu_t} />
+      {L.edu.map((e: any) => (
+        <div class="edu">
+          <h3 class="t" set:html={e.title} />
+          <p class="o"><b set:html={e.org} /><span>{e.period}</span></p>
+          {e.detail && <p class="d" set:html={e.detail} />}
+        </div>
+      ))}
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-proj">
+      <h2 class="hd" id="h-proj" set:html={L.proj_t} />
+      <h3 class="sub" set:html={L.lab_t} />
+      <ul class="lab">{L.lab.map((x: any) => <li><b set:html={x.k + '.'} /> <Fragment set:html={x.v} /></li>)}</ul>
+      <h3 class="sub" set:html={L.mcp_t} />
+      <div class="two">
+          {mcpItems.map((m: any) => (
+            <div class="item">
+              <div class="k">{m.url ? <a href={m.url} target="_blank" rel="noopener">{m.k}<span class="ic ext" set:html={ICON.ext} /></a> : m.k}</div>
+              <div class="v" set:html={m.v} />
+            </div>
+          ))}
+      </div>
+      <h3 class="sub" set:html={L.web_t} />
+      <div class="two webs">
+          {L.webs.map((w: any) => (
+            <div class="item">
+              <div class="k"><a href={w.url} target="_blank" rel="noopener">{w.name}<span class="ic ext" set:html={ICON.ext} /></a></div>
+              <div class="v" set:html={w.desc} />
+            </div>
+          ))}
+      </div>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-skills">
+      <h2 class="hd" id="h-skills" set:html={L.skills_t} />
+      <div class="sgrid">
+        {L.skills.map((c: any) => (
+          <div class="sc">
+            <h3 set:html={c.cat} />
+            <ul>
+              {c.items.map((s: any) => (
+                <li class="si">
+                  <span set:html={s.name} />
+                  <span class="dots" role="img" aria-label={t.levelOf(s.level)}>
+                    {[0, 1, 2, 3, 4].map((i) => <i class={i < s.level ? 'f' : ''} />)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <aside class="rail">
+    <section class="card reveal" aria-labelledby="h-contact">
+      <h2 class="hd" id="h-contact">{L.contact}</h2>
+      <ul class="contact">
+        <li><span class="ic" set:html={ICON.mail} /><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
+        <li><span class="ic" set:html={ICON.wa} /><span>WhatsApp: <a href={WHATSAPP_URL} rel="noopener" target="_blank">@{WHATSAPP_USERNAME}</a></span></li>
+        <li><span class="ic" set:html={ICON.in} /><a href={cv.linkedin} rel="me noopener" target="_blank">{liText}</a></li>
+        <li><span class="ic" set:html={ICON.gh} /><a href={cv.github} rel="me noopener" target="_blank">{ghText}</a></li>
+      </ul>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-langs">
+      <h2 class="hd" id="h-langs">{L.langs_t}</h2>
+      {L.langs.map((x: any) => (
+        <div class="lang">
+          <div class="n"><span set:html={x.name} /><i>{x.level}</i></div>
+          <div class="bar" role="img" aria-label={`${x.level}`}><b style={`--w:${x.pct}%`} /></div>
+        </div>
+      ))}
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-soft">
+      <h2 class="hd" id="h-soft">{L.soft_t}</h2>
+      <ul class="list">{L.soft.map((s: string) => <li set:html={s} />)}</ul>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-other">
+      <h2 class="hd" id="h-other">{L.other_t}</h2>
+      <ul class="list">{other.map((s: string) => <li set:html={s} />)}</ul>
+    </section>
+
+    <section class="card reveal" aria-labelledby="h-certs">
+      <h2 class="hd" id="h-certs" set:html={L.certs_t} />
+      <ul class="list certs">
+        {L.certs.map((c: any) => <li>{c.url ? <a href={c.url} target="_blank" rel="noopener" set:html={c.text} /> : <Fragment set:html={c.text} />}</li>)}
+      </ul>
+    </section>
+
+    <figure class="card quote reveal">
+      <blockquote set:html={L.quote} />
+    </figure>
+  </aside>
+</div>
+
+<Projects lang={lang} />
+<Contact lang={lang} />
+
+{CHAT_WIDGET && <Chat lang={lang} />}
+
+<footer class="foot">
+  <p set:html={L.footer} />
+  <p class="made">© {new Date().getFullYear()} {NAME} · {t.madeWith}</p>
+  <p class="legal-links"><a href={LEGAL[lang].notice}>{t.legalNotice}</a> · <a href={LEGAL[lang].privacy}>{t.privacy}</a> · <span>{t.noCookies}</span></p>
+</footer>

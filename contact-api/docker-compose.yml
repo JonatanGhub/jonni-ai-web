@@ -1,0 +1,25 @@
+# Contact endpoint + CV chat backend for jonni-ai.com. Deploy to /opt/jonni-contact on the VPS.
+services:
+  contact:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:3020:8080"]
+    env_file: [.env]          # optional SMTP_* settings, chmod 600, never committed
+    volumes: ["./data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 64m
+    cpus: 0.25
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+
+  chat:
+    build: .
+    command: ["python", "-u", "/app/chat.py"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:3021:8080"]
+    env_file: [chat.env]      # GROQ_API_KEY=... (root-only, chmod 600, never committed nor in the deploy package)
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 64m
+    cpus: 0.25
+    logging: { driver: json-file, options: { max-size: "1m", max-file: "1" } }

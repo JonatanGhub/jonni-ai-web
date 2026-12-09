@@ -1,0 +1,90 @@
+---
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/themes/glass.css';
+import '../styles/themes/aurora.css';
+import '../styles/themes/terminal.css';
+import '../styles/themes/clay.css';
+import { UI, type Lang } from '../i18n';
+import { SITE_URL, THEMES, DEFAULT_THEME, UMAMI } from '../config';
+import cv from '../data/cv.json';
+
+interface Props { lang: Lang; title?: string; description?: string; path?: string; noindex?: boolean }
+const { lang, title: pTitle, description: pDesc, path: pPath, noindex } = Astro.props;
+const t0 = UI[lang];
+const t = { ...t0, title: pTitle ?? t0.title, description: pDesc ?? t0.description };
+const path = pPath ?? (lang === 'es' ? '/' : '/en/');
+const canonical = SITE_URL + path;
+const ogImage = `${SITE_URL}/og-${lang}.png`;
+const themeColors = Object.fromEntries(THEMES.map((x) => [x.id, x.color]));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jónatan García Ripollés',
+  url: canonical,
+  image: `${SITE_URL}/photo.jpg`,
+  jobTitle: cv.langs[lang].side_role,
+  email: `mailto:${cv.email}`,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitat Jaume I' },
+  worksFor: { '@type': 'Organization', name: 'iGEX Estudios', url: 'https://igex.es' },
+  knowsLanguage: ['es', 'ca', 'en'],
+  sameAs: [cv.linkedin, cv.github],
+};
+---
+<!doctype html>
+<html lang={lang} data-theme={DEFAULT_THEME}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
+  <meta name="author" content="Jónatan García Ripollés" />
+  <link rel="canonical" href={canonical} />
+  {!pPath && <link rel="alternate" hreflang="es" href={SITE_URL + '/'} />}
+  {!pPath && <link rel="alternate" hreflang="en" href={SITE_URL + '/en/'} />}
+  {!pPath && <link rel="alternate" hreflang="x-default" href={SITE_URL + '/'} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="theme-color" content={themeColors[DEFAULT_THEME]} />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="jonni-ai.com" />
+  <meta property="og:title" content={t.title} />
+  <meta property="og:description" content={t.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jónatan García Ripollés" />
+  <meta property="og:locale" content={t.ogLocale} />
+  <meta property="profile:first_name" content="Jónatan" />
+  <meta property="profile:last_name" content="García Ripollés" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={t.title} />
+  <meta name="twitter:description" content={t.description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script is:inline defer src={UMAMI.src} data-website-id={UMAMI.websiteId} data-domains={UMAMI.domains} data-do-not-track="true"></script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline define:vars={{ themeColors, ids: THEMES.map((x) => x.id), def: DEFAULT_THEME }}>
+    // Apply the saved style before first paint (no flash). ?style=<id> overrides and is saved.
+    try {
+      var q = new URLSearchParams(location.search).get('style');
+      var s = (q && ids.indexOf(q) > -1) ? q : localStorage.getItem('cv-theme');
+      if (q && ids.indexOf(q) > -1) localStorage.setItem('cv-theme', q);
+      if (s && ids.indexOf(s) > -1) {
+        document.documentElement.dataset.theme = s;
+        document.querySelector('meta[name=theme-color]').content = themeColors[s];
+      }
+    } catch (e) {}
+    window.__THEME_COLORS = themeColors;
+  </script>
+</head>
+<body>
+  <a class="skip" href="#cv">{t.skip}</a>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <slot />
+</body>
+</html>

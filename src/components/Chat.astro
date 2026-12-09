@@ -1,0 +1,82 @@
+---
+import { CHAT_ENDPOINT, LEGAL } from '../config';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const S = { endpoint: CHAT_ENDPOINT, lang, hello: t.chatHello, err: t.chatErr, thinking: t.chatThinking, you: t.chatYou, bot: t.chatBot };
+const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.4"/></svg>';
+---
+<div id="cv-chat-slot" class="chat-slot" data-enabled="true">
+  <button type="button" class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-panel" data-umami-event="chat-open">
+    <span set:html={icChat} /><span class="chat-fab-t">{t.chat}</span>
+  </button>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-h" hidden>
+    <header class="chat-hd">
+      <div><h2 id="chat-h">{t.chatTitle}</h2><p>{t.chatSub}</p></div>
+      <div class="chat-hd-btns">
+        <button type="button" id="chat-reset" class="chat-ib" aria-label={t.chatReset} title={t.chatReset}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button type="button" id="chat-close" class="chat-ib" aria-label={t.chatClose} title={t.chatClose}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <div class="chat-chips" id="chat-chips">
+      {t.chatSuggest.map((q: string) => <button type="button" class="chat-chip">{q}</button>)}
+    </div>
+    <p class="chat-note">{t.chatNotice} <a href={LEGAL[lang].privacy}>{t.chatPrivacy}</a></p>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label class="sr-only" for="chat-input">{t.chatPlaceholder}</label>
+      <input id="chat-input" name="q" type="text" maxlength="500" placeholder={t.chatPlaceholder} enterkeyhint="send" />
+      <button type="submit" class="chat-send" id="chat-send">{t.chatSend}</button>
+    </form>
+  </section>
+</div>
+<script is:inline define:vars={{ S }}>
+  (function () {
+    var fab = document.getElementById('chat-fab'), panel = document.getElementById('chat-panel'), log = document.getElementById('chat-log'),
+        form = document.getElementById('chat-form'), input = document.getElementById('chat-input'), send = document.getElementById('chat-send'),
+        chips = document.getElementById('chat-chips');
+    if (!fab || !panel) return;
+    var hist = [], busy = false, started = false;
+    function track(n) { try { if (window.umami) umami.track(n); } catch (e) {} }
+    function add(role, text, cls) {
+      var d = document.createElement('div'); d.className = 'chat-msg ' + role + (cls ? ' ' + cls : '');
+      var w = document.createElement('span'); w.className = 'sr-only'; w.textContent = (role === 'user' ? S.you : S.bot) + ': ';
+      var p = document.createElement('p'); p.textContent = text;   // textContent only: never HTML
+      d.appendChild(w); d.appendChild(p); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    }
+    function open() {
+      panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.classList.add('is-open');
+      if (!started) { started = true; add('bot', S.hello); }
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.classList.remove('is-open'); fab.focus(); }
+    function reset() { hist = []; log.textContent = ''; chips.hidden = false; add('bot', S.hello); input.focus(); }
+    fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
+    document.getElementById('chat-close').addEventListener('click', close);
+    document.getElementById('chat-reset').addEventListener('click', reset);
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    chips.addEventListener('click', function (e) { var b = e.target.closest('.chat-chip'); if (b) ask(b.textContent); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (q) { input.value = ''; ask(q); } });
+    function ask(q) {
+      if (busy) return; busy = true; send.disabled = true; chips.hidden = true;
+      add('user', q); hist.push({ role: 'user', content: q });
+      var wait = add('bot', S.thinking, 'wait'); track('chat-message');
+      fetch(S.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+        body: JSON.stringify({ lang: S.lang, messages: hist.slice(-6) }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          wait.remove();
+          var txt = x.d && x.d.reply;
+          if (txt) { add('bot', txt); if (x.ok) hist.push({ role: 'assistant', content: txt }); else hist.pop(); }
+          else { add('bot', S.err, 'err'); hist.pop(); }
+        })
+        .catch(function () { wait.remove(); add('bot', S.err, 'err'); hist.pop(); })
+        .then(function () { busy = false; send.disabled = false; input.focus(); });
+    }
+  })();
+</script>

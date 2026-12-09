@@ -1,0 +1,64 @@
+---
+import { CONTACT_ENDPOINT, EMAIL, WHATSAPP_USERNAME, WHATSAPP_URL, LEGAL } from '../config';
+import { UI, type Lang } from '../i18n';
+import { ICON } from '../icons';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const S = { ok: t.fOk, err: t.fErr, rate: t.fRate, sending: t.fSending, send: t.fSend, email: EMAIL };
+const consent = t.fConsent.replace(lang === 'es' ? '/privacidad/' : '/en/privacy/', LEGAL[lang].privacy);
+---
+<section class="card wide reveal contact-sec" id="contacto" aria-labelledby="h-form">
+  <h2 class="hd" id="h-form">{t.contactTitle}</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="about">{t.contactIntro}</p>
+      <ul class="contact big">
+        <li><span class="ic" set:html={ICON.mail} /><a href={`mailto:${EMAIL}`} data-umami-event="email-click">{EMAIL}</a></li>
+        <li><span class="ic" set:html={ICON.wa} /><span>{t.whatsapp}: <a href={WHATSAPP_URL} rel="noopener" target="_blank">@{WHATSAPP_USERNAME}</a></span>
+          <button type="button" class="copy" data-copy={WHATSAPP_USERNAME} data-done={t.copied}>{t.copy}</button></li>
+      </ul>
+    </div>
+    <form class="cform" id="cform" action={CONTACT_ENDPOINT} method="post" novalidate={false}>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="ts" value="" />
+      <label class="f"><span>{t.fName}</span><input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label class="f"><span>{t.fEmail}</span><input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+      <label class="f"><span>{t.fMsg}</span><textarea name="message" required minlength="10" maxlength="4000" rows="5"></textarea></label>
+      <label class="chk"><input type="checkbox" name="consent" required value="yes" /><span set:html={consent} /></label>
+      <p class="finfo">{t.fInfo}</p>
+      <button class="btn-dl send" type="submit">{t.fSend}</button>
+      <p class="fstatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script is:inline define:vars={{ S }}>
+  (function () {
+    var f = document.getElementById('cform'); if (!f) return;
+    f.ts.value = String(Date.now());
+    var st = f.querySelector('.fstatus'), btn = f.querySelector('button[type=submit]');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      btn.disabled = true; btn.textContent = S.sending; st.className = 'fstatus';
+      var data = Object.fromEntries(new FormData(f).entries());
+      fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (r.ok) { st.textContent = S.ok; st.classList.add('ok'); f.reset(); f.ts.value = String(Date.now()); if (window.umami) umami.track('contact-sent'); return; }
+          var msg = r.status === 429 ? S.rate : S.err;
+          st.innerHTML = msg + ' <a href="mailto:' + S.email + '">' + S.email + '</a>'; st.classList.add('err');
+        })
+        .catch(function () { st.innerHTML = S.err + ' <a href="mailto:' + S.email + '">' + S.email + '</a>'; st.classList.add('err'); })
+        .finally(function () { btn.disabled = false; btn.textContent = S.send; });
+    });
+    document.querySelectorAll('.copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var txt = b.textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () {
+          b.textContent = b.dataset.done; setTimeout(function () { b.textContent = txt; }, 1600);
+        }).catch(function () {});
+      });
+    });
+  })();
+</script>

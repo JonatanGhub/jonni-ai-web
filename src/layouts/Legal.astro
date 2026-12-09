@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import { UI, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; path: string; alt: string; updated: string }
+const { lang, title, path, alt, updated } = Astro.props;
+const t = UI[lang];
+---
+<Base lang={lang} title={`${title} · Jónatan García Ripollés`} description={title} path={path}>
+  <div class="shell legal-shell">
+    <nav class="toolbar legal-bar" aria-label={t.nav}>
+      <a class="chip" href={lang === 'es' ? '/' : '/en/'}>← {t.back}</a>
+      <div class="lang-switch" role="group" aria-label={t.language}>
+        <a href={lang === 'es' ? path : alt} hreflang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+        <a href={lang === 'en' ? path : alt} hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </div>
+    </nav>
+    <main id="cv" class="card legal">
+      <h1>{title}</h1>
+      <p class="mu">{lang === 'es' ? 'Última actualización' : 'Last updated'}: {updated}</p>
+      <slot />
+    </main>
+  </div>
+</Base>

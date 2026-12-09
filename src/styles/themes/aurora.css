@@ -1,0 +1,35 @@
+/* 02 · Aurora UI — dark, glowing violet/cyan/magenta auroras behind glass panels */
+[data-theme=aurora]{
+ color-scheme:dark;
+ --font:'Manrope Variable',system-ui,sans-serif;
+ --bg:#0a0b1c;--fg:#e6e7f8;--fg2:#d6d7ee;--mu:#a9acd0;--h1:#fff;--hl:#c4b5fd;--strong:#fff;
+ --acc:linear-gradient(100deg,#22d3ee,#a78bfa 55%,#f472b6);--on-acc:#0a0b1c;--acc2:#67e8f9;--hd:#67e8f9;--role-fg:#67e8f9;--sub:#f9a8d4;--sub2:#c4b5fd;--k:#67e8f9;--link:#67e8f9;--blk-h:#f9a8d4;--quote:#e6d7ff;--focus:#67e8f9;
+ --radius:22px;--line:rgba(196,181,253,.25);--bullet:#22d3ee;
+ --card-bg:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));--card-bd:rgba(255,255,255,.16);--card-blur:blur(18px) saturate(140%);
+ --card-sh:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.35);
+ --tb-bg:rgba(16,17,40,.6);--tb-bd:rgba(255,255,255,.14);--tb-blur:blur(18px) saturate(150%);--tb-sh:0 12px 30px rgba(0,0,0,.4);
+ --seg-hover:rgba(255,255,255,.07);--seg-on:rgba(167,139,250,.28);--seg-on-fg:#fff;--seg-on-sh:inset 0 0 0 1px rgba(196,181,253,.6),0 0 18px rgba(167,139,250,.35);
+ --btn-sh:0 0 24px rgba(167,139,250,.45);
+ --photo-ring:linear-gradient(135deg,#22d3ee,#a78bfa,#f472b6);--photo-sh:0 0 40px rgba(167,139,250,.5);
+ --chip-bg:rgba(255,255,255,.07);--chip-bd:rgba(255,255,255,.18);--chip-fg:#fff;
+ --job-bg:rgba(167,139,250,.14);--job-bd:rgba(167,139,250,.4);
+ --item-bg:rgba(255,255,255,.06);--item-bd:rgba(255,255,255,.13);--item-hover-sh:0 0 24px rgba(103,232,249,.18);
+ --dot:rgba(255,255,255,.14);--dot-on:linear-gradient(135deg,#22d3ee,#a78bfa);--dot-sh:0 0 8px rgba(103,232,249,.7);--bar:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+}
+[data-theme=aurora] .btn-dl{background:linear-gradient(100deg,#22d3ee,#a78bfa 55%,#f472b6)}
+[data-theme=aurora] .skip{background:#67e8f9}
+[data-theme=aurora] .bg i{opacity:.55;filter:blur(90px);mix-blend-mode:screen}
+[data-theme=aurora] .bg i:nth-child(1){width:60vmax;height:42vmax;left:-18vmax;top:-16vmax;background:#7c3aed}
+[data-theme=aurora] .bg i:nth-child(2){width:50vmax;height:40vmax;right:-14vmax;top:4vmax;background:#22d3ee;opacity:.38}
+[data-theme=aurora] .bg i:nth-child(3){width:56vmax;height:44vmax;right:-14vmax;bottom:-18vmax;background:#ec4899;opacity:.42}
+[data-theme=aurora] .bg i:nth-child(4){width:46vmax;height:40vmax;left:-12vmax;bottom:-16vmax;background:#2dd4bf;opacity:.3}
+[data-theme=aurora] .hd::before{content:'';width:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6)}
+[data-theme=aurora] h1{background:linear-gradient(100deg,#fff 30%,#c4b5fd 70%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=aurora] .list li::before{box-shadow:0 0 8px #a78bfa;background:#a78bfa}
+@media (prefers-reduced-motion:no-preference){
+ [data-theme=aurora] .bg i{animation:aurora 18s ease-in-out infinite alternate}
+ [data-theme=aurora] .bg i:nth-child(2){animation-duration:23s;animation-delay:-5s}
+ [data-theme=aurora] .bg i:nth-child(3){animation-duration:27s;animation-delay:-9s}
+ [data-theme=aurora] .bg i:nth-child(4){animation-duration:21s;animation-delay:-14s}
+}
+@keyframes aurora{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(6vmax,-3vmax) rotate(20deg) scale(1.12)}100%{transform:translate(-5vmax,4vmax) rotate(-15deg) scale(.92)}}

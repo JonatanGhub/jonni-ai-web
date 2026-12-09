@@ -1,0 +1,32 @@
+---
+import Legal from '../../../layouts/Legal.astro';
+import { EMAIL, OWNER, SITE_URL } from '../../../config';
+---
+<Legal lang="en" title="Legal notice" path="/en/legal-notice/" alt="/aviso-legal/" updated="5 December 2026">
+  <h2>1. Website owner</h2>
+  <p>This website ({SITE_URL.replace('https://', '')}) is the personal website and CV of <b>{OWNER}</b>, a private individual.</p>
+  <ul>
+    <li>Owner: {OWNER}</li>
+    <li>Contact email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+    <li>Other direct contact: the form in the <a href="/en/#contacto">Contact</a> section.</li>
+  </ul>
+  <p>The site is purely personal and informative (it presents my professional background). It carries no paid advertising, sells no products or services and generates no income, so it is not an economic activity under Spanish Law 34/2002 on information society services and e-commerce (LSSI-CE). The details above are provided voluntarily, for transparency, in the spirit of its Article 10.</p>
+
+  <h2>2. Terms of use</h2>
+  <p>Access is free and requires no registration. Visitors agree to use the content and the contact form lawfully and not to send unsolicited commercial communications or unlawful content.</p>
+
+  <h2>3. Intellectual property</h2>
+  <p>The texts, design, photograph and other original content belong to the owner unless stated otherwise. You may share them and download the PDF CV for recruitment purposes; any other reproduction requires permission. Third-party names and trademarks (for example GitHub, LinkedIn, n8n or Anthropic) belong to their owners and are mentioned for descriptive purposes only.</p>
+
+  <h2>4. Third-party links</h2>
+  <p>The site links to third-party websites (LinkedIn, GitHub, websites I have built and certifications). I do not control those sites and am not responsible for their content or their privacy and cookie policies.</p>
+
+  <h2>5. Liability</h2>
+  <p>I try to keep the information accurate and up to date, but I cannot guarantee it is error-free or that the site is always available.</p>
+
+  <h2>6. Data protection and cookies</h2>
+  <p>How personal data is handled is explained in the <a href="/en/privacy/">privacy policy</a>. This site <b>does not use cookies</b>.</p>
+
+  <h2>7. Governing law</h2>
+  <p>This legal notice is governed by Spanish law.</p>
+</Legal>

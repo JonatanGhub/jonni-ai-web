@@ -1,0 +1,36 @@
+/* 01 · Liquid Glass — light, translucent frosted cards over soft pastel blobs */
+[data-theme=glass]{
+ color-scheme:light;
+ --font:'Inter Variable',system-ui,sans-serif;
+ --bg:#eaf0ff;--fg:#1d2340;--fg2:#2b3256;--mu:#56607f;--h1:#2a2f7a;--hl:#2d3566;--strong:#3a42d8;
+ --acc:#5a62ff;--on-acc:#fff;--acc2:#5a62ff;--hd:#5a62ff;--role-fg:#2a2f7a;--sub:#c0307f;--k:#3a42d8;--link:#3a42d8;--blk-h:#2a2f7a;--quote:#2d3566;
+ --radius:28px;--line:rgba(90,98,255,.18);--bullet:linear-gradient(135deg,#ff7eb6,#6a7bff);
+ --card-bg:linear-gradient(140deg,rgba(255,255,255,.72),rgba(255,255,255,.38) 55%,rgba(255,255,255,.55));
+ --card-bd:rgba(255,255,255,.9);--card-blur:blur(22px) saturate(170%);
+ --card-sh:0 18px 50px rgba(70,80,160,.16),inset 0 1px 0 #fff,inset 0 -1px 2px rgba(255,255,255,.6);
+ --tb-bg:rgba(255,255,255,.55);--tb-bd:rgba(255,255,255,.9);--tb-blur:blur(20px) saturate(180%);--tb-sh:0 10px 30px rgba(70,80,160,.16),inset 0 1px 0 #fff;--tb-radius:22px;
+ --seg-hover:rgba(90,98,255,.08);--seg-on:rgba(255,255,255,.95);--seg-on-fg:#2a2f7a;--seg-on-sh:0 4px 14px rgba(70,80,160,.18),inset 0 1px 0 #fff;--seg-radius:14px;
+ --btn-sh:0 8px 20px rgba(90,98,255,.35);
+ --photo-ring:linear-gradient(135deg,#fff,#c9d6ff,#ffd0e6);--photo-sh:0 14px 34px rgba(80,90,170,.28);--photo-pad:5px;
+ --chip-bg:rgba(255,255,255,.6);--chip-bd:rgba(255,255,255,.95);--chip-fg:#2a2f7a;
+ --job-bg:linear-gradient(135deg,rgba(106,123,255,.14),rgba(255,126,182,.12));--job-bd:rgba(255,255,255,.9);
+ --item-bg:rgba(255,255,255,.5);--item-bd:rgba(255,255,255,.95);--item-hover-sh:0 10px 24px rgba(70,80,160,.14);
+ --dot:rgba(90,98,255,.15);--dot-on:linear-gradient(135deg,#ff7eb6,#6a7bff);--dot-sh:0 2px 6px rgba(90,98,255,.45);--bar:linear-gradient(90deg,#ff7eb6,#6a7bff);
+}
+[data-theme=glass] .bg i{opacity:.9;filter:blur(70px)}
+[data-theme=glass] .bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#ffc2dc}
+[data-theme=glass] .bg i:nth-child(2){width:52vmax;height:52vmax;right:-16vmax;top:-6vmax;background:#a9ccff}
+[data-theme=glass] .bg i:nth-child(3){width:48vmax;height:48vmax;left:-10vmax;bottom:-20vmax;background:#b4f1df}
+[data-theme=glass] .bg i:nth-child(4){width:40vmax;height:40vmax;right:-8vmax;bottom:-14vmax;background:#d6bcff}
+[data-theme=glass] .card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 60% at 10% -10%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%)}
+[data-theme=glass] .card>*{position:relative}
+[data-theme=glass] .hd::before{content:'';width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#ff7eb6,#6a7bff);box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+[data-theme=glass] h1{background:linear-gradient(100deg,#2a2f7a,#5a62ff 60%,#c0307f);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:no-preference){
+ [data-theme=glass] .bg i{animation:float 22s ease-in-out infinite alternate}
+ [data-theme=glass] .bg i:nth-child(2){animation-duration:28s}
+ [data-theme=glass] .bg i:nth-child(3){animation-duration:25s;animation-delay:-6s}
+ [data-theme=glass] .bg i:nth-child(4){animation-duration:31s;animation-delay:-12s}
+}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4vmax,3vmax) scale(1.08)}100%{transform:translate(-3vmax,5vmax) scale(.95)}}

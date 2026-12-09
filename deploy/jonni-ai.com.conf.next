@@ -1,0 +1,101 @@
+# jonni-ai.com - static CV site + contact API + GitHub cache proxy (prepared 2026-12-05 by Grok Bot)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name jonni-ai.com www.jonni-ai.com;
+    return 301 https://jonni-ai.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name www.jonni-ai.com;
+    ssl_certificate /etc/letsencrypt/live/jonni-ai.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/jonni-ai.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    return 301 https://jonni-ai.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name jonni-ai.com;
+    ssl_certificate /etc/letsencrypt/live/jonni-ai.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/jonni-ai.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /var/www/jonni-ai.com/current;
+    index index.html;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://stats.jonni-ai.com; connect-src 'self' https://stats.jonni-ai.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()" always;
+
+    # Contact form -> contact-api container (rate-limited)
+    location /api/contact {
+        limit_req zone=jonni_contact burst=3 nodelay;
+        limit_req_status 429;
+        client_max_body_size 20k;
+        proxy_pass http://127.0.0.1:3020;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Host $host;
+    }
+
+    # "Chatea con mi CV" -> chat container (Groq). No access-log of the body; rate-limited per IP.
+    location = /api/chat {
+        limit_req zone=jonni_chat burst=4 nodelay;
+        limit_req_status 429;
+        limit_except POST { deny all; }
+        client_max_body_size 8k;
+        proxy_pass http://127.0.0.1:3021;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 60s;
+        access_log off;
+    }
+
+    # Public GitHub data, fetched server-side and cached 15 min (visitors never hit GitHub directly)
+    location /api/github/ {
+        limit_except GET { deny all; }
+        proxy_pass https://api.github.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host api.github.com;
+        proxy_set_header User-Agent "jonni-ai.com";
+        proxy_set_header Accept "application/vnd.github+json";
+        proxy_set_header Cookie "";
+        proxy_set_header Authorization "";
+        proxy_hide_header Set-Cookie;
+        proxy_ignore_headers Set-Cookie Cache-Control Expires Vary;
+        proxy_cache jonni_gh;
+        proxy_cache_valid 200 15m;
+        proxy_cache_valid any 1m;
+        proxy_cache_use_stale error timeout updating http_403 http_429 http_500 http_502 http_503;
+        proxy_cache_lock on;
+        add_header X-Cache $upstream_cache_status always;
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain application/manifest+json;
+
+    location ~* \.(?:css|js|woff2|png|jpg|jpeg|webp|avif|svg|ico)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        try_files $uri =404;
+    }
+    location ~* \.pdf$ {
+        add_header Cache-Control "public, max-age=3600";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        try_files $uri =404;
+    }
+    location / {
+        try_files $uri $uri/ $uri.html =404;
+    }
+}

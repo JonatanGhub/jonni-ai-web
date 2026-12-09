@@ -1,0 +1,58 @@
+---
+import { THEMES, DEFAULT_THEME, pdfPath } from '../config';
+import { UI, type Lang } from '../i18n';
+import { ICON } from '../icons';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const def = THEMES.find((x) => x.id === DEFAULT_THEME)!;
+const pdfs = Object.fromEntries(THEMES.map((x) => [x.id, { href: pdfPath(x, lang), label: x.label }]));
+---
+<nav class="toolbar" aria-label={t.nav}>
+  <fieldset class="seg" aria-describedby="style-hint">
+    <legend class="sr-only">{t.style}</legend>
+    <span id="style-hint" class="sr-only">{t.styleHint}</span>
+    <span class="seg-label" aria-hidden="true">{t.style}</span>
+    {THEMES.map((x) => (
+      <label class="seg-opt" data-for={x.id}>
+        <input type="radio" name="cv-style" value={x.id} checked={x.id === DEFAULT_THEME} />
+        <span class={`sw sw-${x.id}`} aria-hidden="true"></span>
+        <span class="seg-txt">{x.short}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="tb-right">
+    <div class="lang-switch" role="group" aria-label={t.language}>
+      <a href="/" hreflang="es" lang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+      <a href="/en/" hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+    </div>
+    <a class="btn-dl" id="dl" href={pdfPath(def, lang)} download data-umami-event="pdf-download" data-umami-event-lang={lang} aria-label={t.downloadAria(def.label)}>
+      <span class="ic" set:html={ICON.dl} /><span class="dl-txt">{t.download}</span>
+    </a>
+  </div>
+</nav>
+<script is:inline define:vars={{ pdfs, lang, ariaTpl: t.downloadAria('__S__') }}>
+  (function () {
+    var root = document.documentElement, dl = document.getElementById('dl');
+    var radios = document.querySelectorAll('input[name=cv-style]');
+    function sync(id) {
+      radios.forEach(function (r) { r.checked = r.value === id; });
+      dl.href = pdfs[id].href; dl.setAttribute('data-umami-event-style', id);
+      dl.setAttribute('aria-label', ariaTpl.replace('__S__', pdfs[id].label));
+    }
+    function apply(id) {
+      var go = function () {
+        root.dataset.theme = id;
+        var m = document.querySelector('meta[name=theme-color]');
+        if (m && window.__THEME_COLORS) m.content = window.__THEME_COLORS[id];
+      };
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce) document.startViewTransition(go); else go();
+      try { localStorage.setItem('cv-theme', id); } catch (e) {}
+      sync(id);
+      if (window.umami) umami.track('style-change', { style: id });
+    }
+    sync(root.dataset.theme);
+    radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) apply(r.value); }); });
+  })();
+</script>

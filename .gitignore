@@ -1,33 +1,42 @@
 # dependencies
-/node_modules
-/.pnp
-.pnp.*
+node_modules/
 
-# next.js
-/.next/
-/out/
-next-env.d.ts
+# build output / caches (rebuildable)
+dist/
+.astro/
+build/
 
-# production
-/build
+# python
+__pycache__/
+*.py[cod]
 
-# misc
-.DS_Store
-*.pem
-dev-server.log
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
-.env*
+# secrets / environment (never commit)
+.env
+.env.*
 !.env.example
+*.env
+chat.env
 
-# windows pnpm symlink workaround (no commitear)
-.npmrc
+# chat assistant system prompt / profile (only the .example placeholder is committed)
+contact-api/profile.txt
+*.key
+*.pem
+*.p12
+id_rsa*
+id_ed25519*
 
-# typescript
-*.tsbuildinfo
+# deploy packages and backups
+*.tgz
+*.tar.gz
+*.zip
+*.bak
+*.bak-*
+*.bak.*
+
+# previews, logs, OS files
+screenshots-preview/
+pdf-previews/
+certs-candidates/
+*.log
+.DS_Store
+Thumbs.db
