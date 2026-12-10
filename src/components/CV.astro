@@ -12,12 +12,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L: any = (cv.langs as any)[lang];
 const t = UI[lang];
-const F = cv.flags as { AVAILABILITY: [string, string] | null; MCP_LINKS: boolean; OUTLOOK_MCP: boolean };
-const mcpRepos = (cv as any).mcp_repos as Record<string, string>;
-const mcpItems = [
-  ...L.mcp.map((m: any) => ({ ...m, url: F.MCP_LINKS ? (mcpRepos[m.k] || null) : null })),
-  ...(F.OUTLOOK_MCP ? [{ k: L.outlook_mcp.k, v: L.outlook_mcp.v, url: null }] : []),
-];
+const F = cv.flags as { AVAILABILITY: [string, string] | null };
 const other = [...L.other, ...(F.AVAILABILITY ? [F.AVAILABILITY[lang === 'es' ? 0 : 1]] : [])];
 const liText = cv.linkedin.replace('https://www.', '').replace(/\/$/, '');
 const ghText = cv.github.replace('https://', '');
@@ -81,15 +76,6 @@ const NAME = 'Jónatan García Ripollés';
       <h2 class="hd" id="h-proj" set:html={L.proj_t} />
       <h3 class="sub" set:html={L.lab_t} />
       <ul class="lab">{L.lab.map((x: any) => <li><b set:html={x.k + '.'} /> <Fragment set:html={x.v} /></li>)}</ul>
-      <h3 class="sub" set:html={L.mcp_t} />
-      <div class="two">
-          {mcpItems.map((m: any) => (
-            <div class="item">
-              <div class="k">{m.url ? <a href={m.url} target="_blank" rel="noopener">{m.k}<span class="ic ext" set:html={ICON.ext} /></a> : m.k}</div>
-              <div class="v" set:html={m.v} />
-            </div>
-          ))}
-      </div>
       <h3 class="sub" set:html={L.web_t} />
       <div class="two webs">
           {L.webs.map((w: any) => (

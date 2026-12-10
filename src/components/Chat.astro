@@ -33,6 +33,10 @@ const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
       <input id="chat-input" name="q" type="text" maxlength="500" placeholder={t.chatPlaceholder} enterkeyhint="send" />
       <button type="submit" class="chat-send" id="chat-send">{t.chatSend}</button>
     </form>
+    <span class="chat-rz" data-rz="n" aria-hidden="true"></span><span class="chat-rz" data-rz="s" aria-hidden="true"></span>
+    <span class="chat-rz" data-rz="e" aria-hidden="true"></span><span class="chat-rz" data-rz="w" aria-hidden="true"></span>
+    <span class="chat-rz chat-rz-c" data-rz="ne" aria-hidden="true"></span><span class="chat-rz chat-rz-c" data-rz="nw" aria-hidden="true"></span>
+    <span class="chat-rz chat-rz-c chat-rz-grip" data-rz="se" aria-hidden="true"></span><span class="chat-rz chat-rz-c" data-rz="sw" aria-hidden="true"></span>
   </section>
 </div>
 <script is:inline define:vars={{ S }}>
@@ -41,7 +45,18 @@ const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
         form = document.getElementById('chat-form'), input = document.getElementById('chat-input'), send = document.getElementById('chat-send'),
         chips = document.getElementById('chat-chips');
     if (!fab || !panel) return;
-    var hist = [], busy = false, started = false;
+    var hist = [], busy = false, started = false, asked = [];
+
+    // Suggested chips: persistent row above the input; hidden while the bot answers, shown again after each reply.
+    // Chips already asked are hidden; when all have been used, all are shown again.
+    function norm(t) { return String(t || '').toLowerCase().replace(/[¿?¡!.,;:]/g, '').replace(/\s+/g, ' ').trim(); }
+    function syncChips() {
+      if (busy) { chips.hidden = true; return; }
+      var btns = chips.querySelectorAll('.chat-chip'), left = 0;
+      btns.forEach(function (b) { var used = asked.indexOf(norm(b.textContent)) > -1; b.hidden = used; if (!used) left++; });
+      if (!left) btns.forEach(function (b) { b.hidden = false; });
+      chips.hidden = false;
+    }
     function track(n) { try { if (window.umami) umami.track(n); } catch (e) {} }
     function add(role, text, cls) {
       var d = document.createElement('div'); d.className = 'chat-msg ' + role + (cls ? ' ' + cls : '');
@@ -55,7 +70,71 @@ const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
       setTimeout(function () { input.focus(); }, 30);
     }
     function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.classList.remove('is-open'); fab.focus(); }
-    function reset() { hist = []; log.textContent = ''; chips.hidden = false; add('bot', S.hello); input.focus(); }
+    function reset() { hist = []; asked = []; log.textContent = ''; chips.hidden = false; add('bot', S.hello); syncChips(); geomReset(); input.focus(); }
+
+    // Drag (header) + resize (8 edges/corners) on screens >= 640px. Position/size remembered in localStorage (no cookies).
+    var GKEY = 'cv-chat-geom-v1', MARGIN = 8, MINW = 300, MINH = 380, geom = null;
+    var hd = panel.querySelector('.chat-hd');
+    var desk = window.matchMedia('(min-width: 640px)');
+    function vw() { return document.documentElement.clientWidth || window.innerWidth; }
+    function vh() { return window.innerHeight; }
+    function clamp(g) {
+      var W = vw(), H = vh(), maxW = W - 2 * MARGIN, maxH = H - 2 * MARGIN;
+      var w = Math.min(Math.max(g.w, Math.min(MINW, maxW)), maxW), h = Math.min(Math.max(g.h, Math.min(MINH, maxH)), maxH);
+      var x = Math.min(Math.max(g.x, MARGIN), W - MARGIN - w), y = Math.min(Math.max(g.y, MARGIN), H - MARGIN - h);
+      return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
+    }
+    function applyGeom() {
+      if (!geom || !desk.matches) { panel.classList.remove('is-custom'); panel.style.left = panel.style.top = panel.style.width = panel.style.height = ''; return; }
+      geom = clamp(geom); panel.classList.add('is-custom');
+      panel.style.left = geom.x + 'px'; panel.style.top = geom.y + 'px'; panel.style.width = geom.w + 'px'; panel.style.height = geom.h + 'px';
+    }
+    function saveGeom() { try { if (geom) localStorage.setItem(GKEY, JSON.stringify(geom)); else localStorage.removeItem(GKEY); } catch (e) {} }
+    function geomReset() { geom = null; saveGeom(); applyGeom(); }
+    function currentRect() { var r = panel.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+    try { var st = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (st && isFinite(st.x) && isFinite(st.y) && isFinite(st.w) && isFinite(st.h)) geom = st; } catch (e) {}
+    applyGeom();
+    window.addEventListener('resize', applyGeom);
+    if (desk.addEventListener) desk.addEventListener('change', applyGeom);
+
+    var drag = null;
+    function startDrag(e, mode) {
+      if (!desk.matches || panel.hidden || e.button > 0) return;
+      drag = { mode: mode, id: e.pointerId, sx: e.clientX, sy: e.clientY, g: currentRect(), moved: false };
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+      document.documentElement.classList.add('chat-interacting');
+      document.documentElement.style.cursor = mode === 'move' ? 'grabbing' : getComputedStyle(e.currentTarget).cursor;
+    }
+    function onMove(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.moved && Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+      drag.moved = true; e.preventDefault();
+      var g = drag.g, m = drag.mode, W = vw(), H = vh();
+      if (m === 'move') { geom = clamp({ x: g.x + dx, y: g.y + dy, w: g.w, h: g.h }); applyGeom(); return; }
+      var l = g.x, t = g.y, r = g.x + g.w, b = g.y + g.h;
+      var minW = Math.min(MINW, W - 2 * MARGIN), minH = Math.min(MINH, H - 2 * MARGIN);
+      if (m.indexOf('e') > -1) r = Math.min(Math.max(r + dx, l + minW), W - MARGIN);
+      if (m.indexOf('w') > -1) l = Math.max(Math.min(l + dx, r - minW), MARGIN);
+      if (m.indexOf('s') > -1) b = Math.min(Math.max(b + dy, t + minH), H - MARGIN);
+      if (m.indexOf('n') > -1) t = Math.max(Math.min(t + dy, b - minH), MARGIN);
+      geom = clamp({ x: l, y: t, w: r - l, h: b - t }); applyGeom();
+    }
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var moved = drag.moved; drag = null;
+      document.documentElement.classList.remove('chat-interacting');
+      document.documentElement.style.cursor = '';
+      if (moved) saveGeom();
+    }
+    hd.addEventListener('pointerdown', function (e) { if (e.target.closest('button, a')) return; startDrag(e, 'move'); });
+    hd.addEventListener('dblclick', function (e) { if (e.target.closest('button, a') || !desk.matches) return; geomReset(); });
+    panel.querySelectorAll('.chat-rz').forEach(function (h) {
+      h.addEventListener('pointerdown', function (e) { startDrag(e, h.getAttribute('data-rz')); });
+    });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
     fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
     document.getElementById('chat-close').addEventListener('click', close);
     document.getElementById('chat-reset').addEventListener('click', reset);
@@ -64,6 +143,7 @@ const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
     form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (q) { input.value = ''; ask(q); } });
     function ask(q) {
       if (busy) return; busy = true; send.disabled = true; chips.hidden = true;
+      asked.push(norm(q));
       add('user', q); hist.push({ role: 'user', content: q });
       var wait = add('bot', S.thinking, 'wait'); track('chat-message');
       fetch(S.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
@@ -76,7 +156,7 @@ const icChat = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stro
           else { add('bot', S.err, 'err'); hist.pop(); }
         })
         .catch(function () { wait.remove(); add('bot', S.err, 'err'); hist.pop(); })
-        .then(function () { busy = false; send.disabled = false; input.focus(); });
+        .then(function () { busy = false; send.disabled = false; syncChips(); input.focus(); });
     }
   })();
 </script>
