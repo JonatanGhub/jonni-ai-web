@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
- <url><loc>https://jonni-ai.com/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/"/></url>
- <url><loc>https://jonni-ai.com/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/"/></url>
+ <url><loc>https://jonni-ai.com/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jonni-ai.com/"/></url>
+ <url><loc>https://jonni-ai.com/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://jonni-ai.com/"/></url>
+ <url><loc>https://jonni-ai.com/aviso-legal/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/aviso-legal/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/legal-notice/"/></url>
+ <url><loc>https://jonni-ai.com/en/legal-notice/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/aviso-legal/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/legal-notice/"/></url>
+ <url><loc>https://jonni-ai.com/privacidad/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/privacidad/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/privacy/"/></url>
+ <url><loc>https://jonni-ai.com/en/privacy/</loc><xhtml:link rel="alternate" hreflang="es" href="https://jonni-ai.com/privacidad/"/><xhtml:link rel="alternate" hreflang="en" href="https://jonni-ai.com/en/privacy/"/></url>
 </urlset>

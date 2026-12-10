@@ -5,7 +5,7 @@ interface Props { lang: Lang; title: string; path: string; alt: string; updated:
 const { lang, title, path, alt, updated } = Astro.props;
 const t = UI[lang];
 ---
-<Base lang={lang} title={`${title} · Jónatan García Ripollés`} description={title} path={path}>
+<Base lang={lang} title={`${title} · Jónatan García Ripollés`} description={title} path={path} altPath={alt}>
   <div class="shell legal-shell">
     <nav class="toolbar legal-bar" aria-label={t.nav}>
       <a class="chip" href={lang === 'es' ? '/' : '/en/'}>← {t.back}</a>

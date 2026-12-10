@@ -9,17 +9,23 @@ import { UI, type Lang } from '../i18n';
 import { SITE_URL, THEMES, DEFAULT_THEME, UMAMI } from '../config';
 import cv from '../data/cv.json';
 
-interface Props { lang: Lang; title?: string; description?: string; path?: string; noindex?: boolean }
-const { lang, title: pTitle, description: pDesc, path: pPath, noindex } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path?: string; noindex?: boolean; altPath?: string }
+const { lang, title: pTitle, description: pDesc, path: pPath, noindex, altPath } = Astro.props;
+// Language alternates: home pages by default; subpages (legal) pass their counterpart via altPath.
+const selfIsEs = lang === 'es';
+const hrefEs = !pPath ? '/' : (selfIsEs ? pPath : altPath);
+const hrefEn = !pPath ? '/en/' : (selfIsEs ? altPath : pPath);
 const t0 = UI[lang];
 const t = { ...t0, title: pTitle ?? t0.title, description: pDesc ?? t0.description };
 const path = pPath ?? (lang === 'es' ? '/' : '/en/');
 const canonical = SITE_URL + path;
 const ogImage = `${SITE_URL}/og-${lang}.png`;
 const themeColors = Object.fromEntries(THEMES.map((x) => [x.id, x.color]));
+const ogAlt = lang === 'es' ? 'Jónatan García Ripollés · Ingeniero Industrial · Automatización e IA aplicada' : 'Jónatan García Ripollés · Industrial Engineer · Automation & Applied AI';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE_URL}/#person`,
   name: 'Jónatan García Ripollés',
   url: canonical,
   image: `${SITE_URL}/photo.jpg`,
@@ -28,6 +34,9 @@ const jsonLd = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitat Jaume I' },
   worksFor: { '@type': 'Organization', name: 'iGEX Estudios', url: 'https://igex.es' },
   knowsLanguage: ['es', 'ca', 'en'],
+  knowsAbout: lang === 'es'
+    ? ['Eficiencia energética', 'Automatización de procesos', 'Agentes de IA', 'Conectores MCP', 'n8n', 'Python']
+    : ['Energy efficiency', 'Process automation', 'AI agents', 'MCP connectors', 'n8n', 'Python'],
   sameAs: [cv.linkedin, cv.github],
 };
 ---
@@ -40,9 +49,9 @@ const jsonLd = {
   <meta name="description" content={t.description} />
   <meta name="author" content="Jónatan García Ripollés" />
   <link rel="canonical" href={canonical} />
-  {!pPath && <link rel="alternate" hreflang="es" href={SITE_URL + '/'} />}
-  {!pPath && <link rel="alternate" hreflang="en" href={SITE_URL + '/en/'} />}
-  {!pPath && <link rel="alternate" hreflang="x-default" href={SITE_URL + '/'} />}
+  {hrefEs && hrefEn && <link rel="alternate" hreflang="es" href={SITE_URL + hrefEs} />}
+  {hrefEs && hrefEn && <link rel="alternate" hreflang="en" href={SITE_URL + hrefEn} />}
+  {hrefEs && hrefEn && <link rel="alternate" hreflang="x-default" href={SITE_URL + hrefEs} />}
   {noindex && <meta name="robots" content="noindex, follow" />}
   <meta name="theme-color" content={themeColors[DEFAULT_THEME]} />
   <meta name="color-scheme" content="light dark" />
@@ -58,7 +67,8 @@ const jsonLd = {
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Jónatan García Ripollés" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content={ogAlt} />
   <meta property="og:locale" content={t.ogLocale} />
   <meta property="profile:first_name" content="Jónatan" />
   <meta property="profile:last_name" content="García Ripollés" />
@@ -66,6 +76,7 @@ const jsonLd = {
   <meta name="twitter:title" content={t.title} />
   <meta name="twitter:description" content={t.description} />
   <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={ogAlt} />
   <script is:inline defer src={UMAMI.src} data-website-id={UMAMI.websiteId} data-domains={UMAMI.domains} data-do-not-track="true"></script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline define:vars={{ themeColors, ids: THEMES.map((x) => x.id), def: DEFAULT_THEME }}>
